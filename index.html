@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chalk Talk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#13203a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Hoops Chalk Talk</title>
+<style>
+:root{
+  --font-display:"Barlow Condensed","Oswald","Roboto Condensed","Avenir Next Condensed","Arial Narrow","Franklin Gothic Medium","Segoe UI",system-ui,sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --bg:#efece3;--card:#fff;--ink:#13203a;--muted:#566076;--line:#d5d0c2;--banner:#13203a;--brand:#e2571c;
+  --us:#1746c9;--them:#5b6472;--ball:#f26a0f;--pass:#b93c00;--cut:#13203a;
+  --wood:#ecd0a2;--paint:#d9ab6e;--cl:#ffffff;--good:rgba(23,70,201,.13);--bad:rgba(200,30,40,.28);--badline:#c1121f;--focus:#0a66ff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c131f;--card:#162033;--ink:#eef2f8;--muted:#a6b0c4;--line:#2b3850;--banner:#070c15;--brand:#ff7a3d;
+  --us:#3b6cf0;--them:#7b8494;--pass:#ffb37a;--cut:#f4f6fb;
+  --wood:#5e4526;--paint:#4c3618;--cl:#f1e6d2;--good:rgba(120,160,255,.16);--bad:rgba(255,90,100,.3);--badline:#ff7b84;--focus:#7fb0ff;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.4}
+h1,h2,h3,.disp{font-family:var(--font-display);font-stretch:condensed;letter-spacing:.02em}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--focus);outline-offset:2px;border-radius:6px}
+.banner{background:var(--banner);color:#fff;border-bottom:6px solid var(--brand)}
+.banner-in{max-width:1600px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.banner h1{margin:0;font-size:clamp(28px,4vw,46px);line-height:1;text-transform:uppercase;font-style:italic;font-weight:800}
+.banner h1 span{color:var(--ball)}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:#13203a;border-color:#fff}
+.chips{max-width:1600px;margin:0 auto;padding:12px 18px 0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:650;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1600px;margin:0 auto;padding:12px 18px 36px;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:1000px){main{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+svg#court{display:block;width:100%;height:auto;max-height:76vh;background:var(--wood);touch-action:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;align-items:center;border-top:2px solid var(--line)}
+.btn{min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:650;cursor:pointer}
+.btn.go{background:var(--brand);border-color:var(--brand);color:#fff;font-family:var(--font-display);font-size:22px;letter-spacing:.05em;text-transform:uppercase;padding:6px 22px}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl .sep{flex:1}
+.ctl label{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+select{min-height:46px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.side{padding:16px 18px}
+.side .kick{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.side h2{margin:2px 0 6px;font-size:clamp(30px,3vw,42px);line-height:1.02;font-weight:800;text-transform:uppercase}
+.side .blurb{margin:0 0 12px;color:var(--muted)}
+.now{padding:12px 14px;border-radius:12px;border-left:6px solid var(--ball);background:color-mix(in srgb,var(--ball) 12%,var(--card));margin-bottom:14px}
+.now h3{margin:0 0 2px;font-size:26px;text-transform:uppercase;line-height:1.05}
+.now p{margin:0;font-size:clamp(18px,1.5vw,21px)}
+.side h4{margin:14px 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.steps button{width:100%;text-align:left;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:600}
+ol.steps button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-family:var(--font-display);font-size:18px}
+ol.steps button[aria-current="step"]{border-color:var(--ball)}
+ol.steps button[aria-current="step"] b{background:var(--ball);color:#fff}
+ol.steps button.done b{background:var(--ink);color:var(--bg)}
+ul.keys{margin:0;padding-left:20px}
+ul.keys li{margin-bottom:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 12px;font-size:13.5px;color:var(--muted);border-top:2px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:38px;height:14px}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+kbd{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:5px;padding:0 5px}
+/* court */
+.cline{fill:none;stroke:var(--cl);stroke-width:.33;stroke-linejoin:round}
+.cpaint{fill:var(--paint)}
+.pl{cursor:grab}
+.pl circle{stroke:#fff;stroke-width:.3}
+.pl.us circle{fill:var(--us)}.pl.them circle{fill:var(--them)}
+.pl text.n{fill:#fff;font-family:var(--font-display);font-weight:800;font-size:2.1px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pl text.tg{fill:var(--ink);stroke:var(--wood);stroke-width:.55;paint-order:stroke;font-family:var(--font-display);font-weight:800;font-size:1.55px;text-anchor:middle;letter-spacing:.03em;pointer-events:none}
+.pl.has circle{stroke:var(--ball);stroke-width:.5}
+#ball{fill:var(--ball);stroke:#5a2500;stroke-width:.22;pointer-events:none}
+.bub{fill:var(--good);stroke:var(--us);stroke-width:.15;stroke-dasharray:.8 .6}
+.bub.bad{fill:var(--bad);stroke:var(--badline)}
+.lk{stroke:var(--us);stroke-width:.3;stroke-dasharray:.25 .7;stroke-linecap:round;opacity:.85}
+.a-cut{fill:none;stroke:var(--cut);stroke-width:.42;stroke-linecap:round;stroke-linejoin:round}
+.a-pass{fill:none;stroke:var(--pass);stroke-width:.42;stroke-dasharray:1.3 1;stroke-linecap:round}
+.mk-cut{fill:var(--cut)}.mk-pass{fill:var(--pass)}
+#arrows.off{display:none}
+:fullscreen{background:var(--bg);overflow:auto}
+@media (max-width:640px){.tabs{margin-left:0}.btn.go{flex:1}}
+</style>
+</head>
+<body>
+<header class="banner"><div class="banner-in">
+  <h1>Hoops <span>Chalk Talk</span></h1>
+  <div class="tabs" role="tablist" aria-label="Category" id="tabs"></div>
+</div></header>
+<div class="chips" id="chips" aria-label="Schemes"></div>
+<main>
+  <section class="card">
+    <svg id="court" role="img" aria-label="Basketball court diagram"></svg>
+    <div class="ctl">
+      <button type="button" class="btn" id="bBack" aria-label="Back one step">&#9664; Back</button>
+      <button type="button" class="btn go" id="bPlay">&#9654; Next step</button>
+      <button type="button" class="btn" id="bAll" aria-pressed="false">Play all</button>
+      <button type="button" class="btn" id="bReset">Restart</button>
+      <span class="sep"></span>
+      <label>Speed <select id="sSpeed"><option value=".55">Slow</option><option value="1" selected>Normal</option><option value="1.7">Fast</option></select></label>
+      <button type="button" class="btn" id="bArr" aria-pressed="true">Arrows</button>
+      <button type="button" class="btn" id="bBub" aria-pressed="false">Spacing bubbles</button>
+      <button type="button" class="btn" id="bFull">Full screen</button>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot" style="background:var(--us)"></i>Our team</span>
+      <span><i class="dot" style="background:var(--them)"></i>Other team</span>
+      <span><svg viewBox="0 0 38 14"><path d="M2 7H36" style="stroke:var(--us);stroke-width:2.5;stroke-dasharray:1 5;stroke-linecap:round"/></svg>Guarding (man-to-man)</span>
+      <span><svg viewBox="0 0 38 14"><path d="M2 7H30" class="a-cut" style="stroke-width:2.5"/><path d="M28 2l8 5-8 5z" class="mk-cut"/></svg>Cut / move</span>
+      <span><svg viewBox="0 0 38 14"><path d="M2 7H30" class="a-pass" style="stroke-width:2.5;stroke-dasharray:5 4"/><path d="M28 2l8 5-8 5z" class="mk-pass"/></svg>Pass</span>
+      <span><svg viewBox="0 0 38 14"><path d="M2 7l4-5 5 10 5-10 5 10 4-5h6" class="a-cut" style="stroke-width:2.2"/><path d="M28 2l8 5-8 5z" class="mk-cut"/></svg>Dribble</span>
+      <span><svg viewBox="0 0 38 14"><path d="M2 7H32M32 1V13" class="a-cut" style="stroke-width:2.5"/></svg>Screen</span>
+    </div>
+  </section>
+  <section class="card side">
+    <div class="kick" id="kick"></div>
+    <h2 id="name"></h2>
+    <p class="blurb" id="blurb"></p>
+    <div class="now" aria-live="polite"><h3 id="stepName"></h3><p id="stepSay"></p></div>
+    <h4>Steps</h4>
+    <ol class="steps" id="steps"></ol>
+    <h4>Teaching points</h4>
+    <ul class="keys" id="keys"></ul>
+    <h4 id="optsH">Coach’s options</h4>
+    <ul class="keys" id="opts"></ul>
+    <p class="hint">Drag any player to show a &ldquo;what if&rdquo;. Keys: <kbd>Space</kbd> next step, <kbd>&larr;</kbd> back, <kbd>A</kbd> play all, <kbd>R</kbd> restart.</p>
+  </section>
+</main>
+<script>
+"use strict";
+/* ============ SCHEMES ============
+ Court is in feet: x 0-50 across, y 0 = baseline under the basket we attack/defend. Hoop at (25, 5.25).
+ pos: starting spots. O = offense (numbers), X = defense.  ball: who starts with it.
+ steps: n name, s what to say, m moves {id:[x,y,(via [x,y])]}, p pass to, d dribbler, sc screeners, tg labels. */
+const FIVE=()=>({O1:[25,30],O2:[42,21],O3:[8,21],O4:[45,5.5],O5:[5,5.5]});
+const mirror=(f,sw)=>{const o={};for(const k in f)o[sw[k]||k]=[50-f[k][0],f[k][1]];return o};
+function zoneSteps(A,BR,CR,sw,t){const BL=mirror(BR,sw),CL=mirror(CR,sw);return[
+ {n:"Ball to the wing",p:"O2",m:BR,s:t[0]},{n:"Ball to the corner",p:"O4",m:CR,s:t[1]},{n:"Back out to the wing",p:"O2",m:BR,s:t[2]},
+ {n:"Back to the top",p:"O1",m:A,s:t[3]},{n:"Swing to the other wing",p:"O3",m:BL,s:t[4]},{n:"Other corner",p:"O5",m:CL,s:t[5]},
+ {n:"A cutter runs through",m:{O3:[33.5,9.5,[20,13]]},s:"3 cuts through the lane and nobody chases him. Call \u201ccutter!\u201d, bump him, and hand him to the next defender. In man-to-man, his defender would have gone with him. In a zone, you stay home."}]}
+const Z23={X1:[21,25],X2:[29,25],X3:[11,10],X5:[25,9],X4:[39,10]};
+const Z122={X1:[25,26.3],X2:[33,19],X3:[17,19],X4:[31,8.5],X5:[19,8.5]};
+const PRESS_O=()=>({O4:[30,95.6],O1:[35,82],O2:[13,80],O3:[25,62],O5:[25,30]});
+const SCHEMES=[
+/* ---------------- OFFENSE ---------------- */
+{cat:"off",name:"5-Out Pass & Exchange",bub:1,blurb:"The simplest 5-out motion: pass, then trade spots with the teammate next to you, away from the ball. The five spots stay full and nobody stands still.",
+ keys:["Five spots: top, two wings, two corners. Nobody standing inside.","Stay 12 to 15 feet apart. If your bubbles touch, you are too close.","You passed? You move. Trade spots with the next teammate away from the ball.","The player coming toward the ball shows a target hand and catches ready to shoot.","Swing the ball to both sides before you settle for a shot."],
+ opts:["A plain trade is shown. Many coaches add a screen: the passer screens for the teammate he is trading with (see Pass & Screen Away).", "Shown trading with the next teammate away from the ball. Pick one rule and keep it the same all season."],
+ pos:FIVE(),ball:"O1",steps:[
+ {n:"Top to wing",p:"O2",s:"1 passes to 2 on the wing."},
+ {n:"Trade spots",m:{O1:[8,21,[18,19]],O3:[25,30,[12,30]]},s:"1 goes away from the ball and trades with 3. The passer dips inside, the new player comes up over the top, ready to catch."},
+ {n:"Back to the top",p:"O3",s:"2 passes back to the top. Now 2 has passed, so 2 has to move."},
+ {n:"Trade spots",m:{O2:[45,5.5,[38,12]],O4:[42,21,[47.5,14]]},s:"2 trades with 4 in the corner. Same rule: passer goes away, teammate replaces him."},
+ {n:"Swing it",p:"O1",s:"3 passes to 1 on the other wing. The ball has changed sides and the defense has to run."},
+ {n:"Trade spots",m:{O3:[42,21,[34,19]],O4:[25,30,[38,31]]},s:"3 trades with 4 on the far wing."},
+ {n:"Wing to corner",p:"O5",s:"1 passes to 5 in the corner."},
+ {n:"Trade spots",m:{O1:[25,30,[18,19]],O4:[8,21,[13,31]]},s:"1 trades with the player at the top. Count it: four passes, four trades, and every spot is still filled."}]},
+{cat:"off",name:"5-Out Pass & Cut",blurb:"One rule runs the whole offense: when you pass, you cut to the basket, and everyone fills toward the ball. Shown from the top, the wing and the corner.",
+ keys:["Every time you pass, cut hard to the rim. No standing.","Cutter: show a target hand and look for the ball all the way to the rim.","Everyone else: fill the open spot toward the ball.","The cutter fills whichever corner is empty.","From the corner there is nobody below you, so cut and come back to your own corner."],
+ opts:["Corner cutter: shown coming back to his own corner. Option: send him through to the far corner and rotate everyone one spot toward the ball.", "Some coaches skip the corner-to-wing cut for beginners and only cut on passes from the top and the wing."],
+ pos:FIVE(),ball:"O1",steps:[
+ {n:"Top to wing",p:"O2",s:"1 passes to 2 on the wing."},
+ {n:"Basket cut",m:{O1:[26,8]},s:"1 cuts hard to the rim, in front of his defender if he can. 2 looks to hit him for a layup."},
+ {n:"Fill up",m:{O3:[25,30],O5:[8,21],O1:[5,5.5]},s:"No pass? 1 clears to the empty corner. 3 fills the top and 5 fills the wing. All five spots are full again."},
+ {n:"Wing to corner",p:"O4",s:"2 passes down to 4 in the corner. He passed, so he cuts."},
+ {n:"Basket cut",m:{O2:[27,9,[36,14]]},s:"2 cuts from the wing to the rim, looking for a give and go from the corner."},
+ {n:"Fill up",m:{O3:[42,21],O5:[25,30],O1:[8,21],O2:[5,5.5]},s:"Everyone fills one spot toward the ball: top to wing, far wing to top, far corner to wing. The cutter takes the empty corner."},
+ {n:"Corner to wing",p:"O3",s:"4 passes back out to the wing. Same rule from the corner."},
+ {n:"Baseline cut",m:{O4:[29,7,[39,4.5]]},s:"4 cuts along the baseline to the rim with a hand up."},
+ {n:"Come back",m:{O4:[45,5.5,[38,10]]},s:"Nobody is below the corner to fill it, so 4 comes back out to his own corner."},
+ {n:"Wing to top",p:"O5",s:"3 passes to the top and is already cutting. Wherever the pass goes, the rule is the same: pass, cut, fill."}]},
+{cat:"off",name:"5-Out Pass & Screen Away",blurb:"Pass one way and screen the other way to free a teammate.",
+ keys:["Pass one way, screen the opposite way.","Screener: sprint there, jump stop, wide feet, arms in. Then stand still.","Cutter: wait for the screen, then run shoulder to shoulder past it.","After the cut, the screener opens up to the ball. He is often the open one."],
+ pos:FIVE(),ball:"O1",steps:[
+ {n:"Pass",p:"O2",s:"1 passes to 2 on the wing."},
+ {n:"Screen away",m:{O1:[12.5,23.5]},sc:["O1"],s:"1 sprints away from the ball and sets a screen for 3."},
+ {n:"Use the screen",m:{O3:[25,29,[17,29]]},s:"3 waits for the screen, then cuts off it toward the ball. If his defender trails, he keeps going to the rim."},
+ {n:"Screener opens up",m:{O1:[8,21]},s:"1 turns to the ball and fills the wing spot that 3 just left."},
+ {n:"Hit the cutter",p:"O3",s:"2 passes to 3. Shot, drive, or start again: pass and screen away."}]},
+{cat:"off",name:"Give and Go",blurb:"The oldest play in basketball, and it still works: pass, then beat your defender to the rim.",
+ keys:["Go the moment you pass, while your defender relaxes.","Cut in front of your defender, between him and the ball.","Passer: bounce pass that leads the cutter to the rim."],
+ pos:Object.assign(FIVE(),{X1:[25,26.3],X2:[39,18.5]}),ball:"O1",steps:[
+ {n:"Give",p:"O2",m:{X1:[26.5,26]},s:"1 passes to 2. Watch X1: he turns his head to follow the ball."},
+ {n:"Go",m:{O1:[27,11,[31,23]],X1:[25.5,15]},s:"1 cuts hard in front of X1, straight to the rim."},
+ {n:"Give it back",p:"O1",m:{O1:[26,7.5]},s:"2 hits 1 in stride. Layup."}]},
+{cat:"off",name:"Pick and Roll",blurb:"A screen for the player with the ball. It forces two defenders to make a decision.",
+ keys:["Screener: sprint to the screen and stand still.","Ball handler: wait for it, then go shoulder to shoulder off the screen.","Roller: open up to the ball and dive to the rim with a hand up.","If two defenders go to the ball, somebody is open. Find him."],
+ opts:["How the defense plays it (step out, drop back or switch) is the other coach's choice. Teach the ball handler to read which one he sees.", "With young players, start with the screener rolling every time. Add the pop later."],
+ pos:{O1:[25,32],O2:[42,21],O3:[8,21],O4:[45,5.5],O5:[19,20],X1:[25,28.3],X5:[20,17]},ball:"O1",steps:[
+ {n:"Set the screen",m:{O5:[28.5,28.5],X5:[28,24.5]},sc:["O5"],s:"5 sprints up and sets a screen on X1. 1 waits until 5 is set."},
+ {n:"Use it",m:{O1:[33,23],X1:[30.5,25.5],X5:[30,19.5]},d:"O1",s:"1 dribbles tight off the screen. X1 is stuck behind it, so X5 has to step out to stop the ball."},
+ {n:"Roll",m:{O5:[27,11,[31,23]],X5:[31,19]},s:"5 opens up to the ball and rolls to the rim with a hand up."},
+ {n:"Hit the roller",p:"O5",m:{X1:[35,26.5]},s:"1 passes to 5 for the layup. If X5 drops back with the roller, 1 shoots or keeps driving. If help comes from the corner, he kicks it to 4."}]},
+{cat:"off",name:"Drive & Kick",blurb:"What the other four players do when a teammate drives.",
+ keys:["Driver: attack to score. Pass when a second defender comes.","Teammates: do not run to the ball. Move to a window where the driver can see you.","Someone always fills behind the drive for safety.","Shooters: feet set, hands ready before the pass arrives."],
+ pos:Object.assign(FIVE(),{X4:[42.5,8]}),ball:"O1",steps:[
+ {n:"Drive",m:{O1:[31,15],X4:[35,9.5]},d:"O1",s:"1 beats his man and drives the right side of the lane. X4 leaves the corner to help."},
+ {n:"Move to a window",m:{O2:[43.5,15.5],O3:[25,30],O5:[8,19]},s:"2 slides down so the driver can see him. 3 fills behind the drive. 5 lifts out of the corner. 4 stays put, spaced and ready."},
+ {n:"Kick",p:"O4",s:"The help came from the corner, so 1 kicks it to 4. Open shot."}]},
+{cat:"off",name:"Beat the 2-3 Zone",blurb:"A 1-3-1 set puts a player in every gap of a 2-3. Swing the ball, get it to the high post, and finish behind the zone.",
+ keys:["Stand in the gaps between defenders, never right in front of one.","Move the ball faster than the zone can slide. Reverse it.","Get the ball to the high post. It makes the whole zone shrink.","The baseline runner works behind the zone, where nobody is looking.","Pass fakes move zones. Fake one way, pass the other.","Crash the boards. Zone defenders have nobody to box out."],
+ opts:["Shown with a 1-3-1 set. A 5-out also works if your players flash into the high post instead of standing there.","If the zone collapses on the high post, kick it out to a wing for an open shot instead of forcing it inside."],
+ pos:{O1:[25,31],O2:[41,22],O3:[9,22],O5:[26,17.5],O4:[14,5],X1:[21,25],X2:[29,25],X3:[11,10],X5:[25,9],X4:[39,10]},ball:"O1",steps:[
+ {n:"Ball to the wing",p:"O2",m:{X2:[38,20.5],X1:[24.5,21.3],X4:[38,9.5],X5:[29,8.5],X3:[19,9]},s:"1 passes to 2. The whole zone slides toward the ball."},
+ {n:"Baseline runner",m:{O4:[36.5,4.5,[25,2.5]]},s:"4 runs the baseline behind the zone to the ball side. Defenders watching the ball cannot see him."},
+ {n:"Reverse it",p:"O1",m:{X1:[21,25],X2:[29,25],X3:[11,10],X5:[25,9],X4:[39,10]},s:"Back to the top. Do not hold it. The zone is still sliding."},
+ {n:"Swing to the far wing",p:"O3",m:{X1:[12,20.5],X2:[25.5,21.3],X3:[12,9.5],X5:[21,8.5],X4:[31,9]},s:"Two quick passes and the zone is a step late on the far side."},
+ {n:"Runner follows the ball",m:{O4:[13.5,4.5,[25,2.5]]},s:"4 runs the baseline again to stay on the ball side, behind the back line."},
+ {n:"High post",p:"O5",m:{X5:[24,13.5],X1:[15,19]},s:"3 passes to 5 at the free-throw line, the soft spot of a 2-3. He turns and faces the rim, so the center has to come up to him."},
+ {n:"High-low",p:"O4",m:{O4:[21,6.5],X4:[28.5,8.5]},s:"The center left the rim. 4 steps in behind him and 5 drops it down for a layup."}]},
+{cat:"off",name:"Beat the 1-2-2 Zone",blurb:"A 1-2-2 has one defender up top and a hole in the middle. Use two guards, get the ball to the high post, and the corners open up.",
+ keys:["Two guards against a one-man front. One guard against a two-man front.","The high post is the soft spot. Get it there early.","When the ball goes inside, the corners open up. Shooters, be ready.","Every time a defender leaves a spot, someone cuts into it.","Be patient: three or four quick passes before the shot."],
+ opts:["The same ideas work against a 1-3-1: two guards up top, and attack the corners.","If the low defender stays home on the dive, the corner shooter simply takes the open shot."],
+ pos:{O1:[18,30],O2:[32,30],O5:[25,18],O3:[5,6],O4:[45,6],X1:[23,27],X2:[33,19],X3:[17,19],X4:[31,8.5],X5:[19,8.5]},ball:"O1",steps:[
+ {n:"Split the top",p:"O2",m:{X1:[29.3,27.2]},s:"X1 cannot guard two players. Pass it across the top and make him run."},
+ {n:"High post",p:"O5",m:{X2:[30,20],X3:[20,20],X4:[29.5,11.5],X5:[20.5,11.5],X1:[27,24]},s:"2 passes to 5 in the hole in the middle. He turns and looks at the rim. The wings pinch in and the low players step up."},
+ {n:"Corner is open",p:"O4",m:{X4:[38.5,8.5]},s:"Everyone squeezed in, so the corner is wide open. 5 kicks it to 4, and X4 is late getting out."},
+ {n:"Dive into the gap",p:"O5",m:{O5:[28.5,8,[30,14]],X4:[42.3,8.3]},s:"X4 ran out to the shooter and left his spot empty. 5 dives into it and 4 hits him at the rim."}]},
+{cat:"off",name:"Baseline Inbounds: Box",blurb:"A simple under-the-basket play. Four players start in a box and screen for each other.",
+ keys:["Nobody moves until the inbounder slaps the ball.","Screeners set the screen; cutters wait for it.","Inbounder has five seconds: look to the rim, then the corner, then the safety.","After the pass, the inbounder steps in and gets spaced."],
+ opts:["Shown with the low players screening up. Option: the players on the ball side screen across instead."],
+ pos:{O1:[33,-1.8],O4:[19,7],O5:[31,7],O2:[19,19],O3:[31,19]},ball:"O1",steps:[
+ {n:"Screen up",m:{O4:[19.6,16],O5:[30.4,16]},sc:["O4","O5"],s:"On the slap, 4 and 5 turn and screen for the players at the elbows."},
+ {n:"Cut",m:{O2:[21,8,[14.5,13]],O3:[44,6,[37,14]]},s:"2 cuts off his screen to the rim. 3 cuts to the ball-side corner."},
+ {n:"Screeners open up",m:{O5:[29.5,9.5],O4:[25,27]},s:"5 rolls back to the rim. 4 pops out high as the safety."},
+ {n:"Inbound",p:"O3",m:{O1:[36,13]},s:"1 hits the first open player (here 3 in the corner) and steps in bounds."}]},
+{cat:"off",name:"Press Break",full:1,blurb:"How to stay calm and pass through a full-court press. Shown against a 2-2-1.",
+ keys:["Catch, turn and look up the floor before you dribble.","Look middle first, then the far side, then back.","Passing beats a press. Dribbling up the sideline finds the trap.","Always keep someone behind the ball to pass back to."],
+ opts:["Shown with the inbounder as the safety. Option: keep a second guard back and send the inbounder up the floor."],
+ pos:Object.assign(PRESS_O(),{O5:[38,36],X1:[18,72],X2:[33,73],X3:[14,52],X4:[36,52],X5:[25,24]}),ball:"O4",steps:[
+ {n:"Inbound",p:"O1",m:{X2:[35.5,77.5],X1:[24,73]},s:"4 inbounds to 1. He catches and faces up the floor."},
+ {n:"Get spaced",m:{O4:[23,87],O3:[25,67],X4:[40,60],X3:[21,54]},s:"4 steps in behind the ball as the safety. 3 flashes to the middle with a target hand."},
+ {n:"Middle",p:"O3",m:{X2:[38,75],X4:[41,65]},s:"1 passes to the middle before the trap arrives. The middle is where presses break."},
+ {n:"Run the lanes",m:{O2:[9,48],O5:[26,10],X5:[25,18]},s:"3 turns and looks up the floor. 2 sprints the far sideline and 5 runs to the rim."},
+ {n:"Pass ahead",p:"O2",m:{X5:[19,24]},s:"3 passes ahead to 2. The last defender has to come out to him."},
+ {n:"Finish",p:"O5",s:"2 hits 5 at the rim. Three passes, no dribbles, layup."}]},
+/* ---------------- HALF-COURT DEFENSE ---------------- */
+{cat:"def",name:"Man-to-Man with Help",link:1,blurb:"You guard a player, not a spot. Watch the dotted lines: each X stays tied to his own man wherever he goes, and his job changes with how far he is from the ball.",
+ keys:["Your man moves, you move. X1 guards 1 all over the floor. In a zone he would stay in his area.","On the ball: stay between your man and the basket.","One pass away: a step off your man toward the ball, hand in the passing lane.","Two passes away: get to the paint. Point at your man and at the ball.","When your man cuts, stay between him and the ball the whole way.","Move while the pass is in the air, not after it is caught."],
+ opts:["One pass away is shown in the gap, a step off toward the ball, to help on drives. Option: full deny, to take away the pass. Pick one and teach it all season.", "Baseline drive is shown with the low man stopping the ball. Some coaches have him trap it with the on-ball defender."],
+ pos:Object.assign(FIVE(),{X1:[25,26.3],X2:[36.5,20],X3:[13.5,20],X4:[32,9.5],X5:[18,9.5]}),ball:"O1",tg:{X1:"BALL",X2:"GAP",X3:"GAP",X4:"HELP",X5:"HELP"},steps:[
+ {n:"Pass to the wing",p:"O2",m:{X2:[38.8,19.6],X1:[30.5,25],X4:[42,8.5],X3:[21,15.5],X5:[22,9]},tg:{X2:"BALL",X1:"JUMP TO BALL",X4:"DENY",X3:"HELP",X5:"HELP"},s:"X2 closes out on the ball. X1 jumps toward the pass. X3 and X5 are two passes away now, so they sink into the paint."},
+ {n:"Your man cuts",m:{O1:[26,8],X1:[29.5,9.5,[31,19]]},tg:{X2:"BALL",X1:"CUTTER",X4:"DENY",X3:"HELP",X5:"HELP"},s:"1 cuts to the rim. X1 goes with him and stays on the ball side, so there is no pass. A zone defender would have let him go."},
+ {n:"Follow your man",m:{O1:[5,5.5],O3:[25,30],O5:[8,21],X1:[19.5,8.5],X3:[29.5,25.5],X5:[21,15.5]},tg:{X2:"BALL",X3:"GAP",X4:"DENY",X5:"HELP",X1:"HELP"},s:"The offense trades spots and every defender goes with his own man. X1 started at the top and is now the low helper. X3 came up from the paint to the gap."},
+ {n:"Pass to the corner",p:"O4",m:{X4:[42.3,8],X2:[38.5,17],X3:[29.5,19.5],X5:[24.5,13.5],X1:[25.5,8]},tg:{X4:"BALL",X2:"DENY",X3:"HELP",X5:"HELP",X1:"LOW MAN"},s:"Ball in the corner. X1 is the low man: he owns the rim. Everyone else shifts toward the ball."},
+ {n:"Baseline drive",d:"O4",m:{O4:[37.5,4.5],X4:[40.5,7.2],X1:[33.5,5.5],X5:[25,8],X3:[27,14],X2:[37,13]},tg:{X1:"STOP BALL",X5:"COVER RIM",X4:"RECOVER",X3:"HELP",X2:"HELP"},s:"4 drives baseline. X1 steps out and stops the ball outside the lane. X5 drops to the rim behind him. That is help the helper."},
+ {n:"Kick out across",p:"O5",m:{X5:[11.2,19.5],X1:[8,8.5],X3:[19.5,25],X2:[29,16],X4:[28,9]},tg:{X5:"BALL",X1:"DENY",X3:"GAP",X2:"HELP",X4:"HELP"},s:"The ball is thrown across the floor. Everyone sprints back to his own man: X5 closes out with high hands, and the two far defenders become the helpers."}]},
+{cat:"def",name:"2-3 Zone",auto:1,blurb:"Two guards up top, three across the back. You guard an area and everyone slides together on each pass.",
+ keys:["Guard an area, not a player. Hands up and wide to look big.","When a cutter comes through your area, bump him and pass him on. Do not follow him out.","Everyone moves on every pass, like you are tied together by a string.","Slide while the ball is in the air.","The middle and the rim are home. Never leave them empty.","Rebounding: find the closest player and box out."],
+ opts:["Wing coverage: shown with the guard taking the wing. Option: the forward bumps out first, then the guard takes over and the forward drops back.", "High post: shown as the off guard's job. Option: the center steps up and the far forward covers the rim."],
+ pos:Object.assign(FIVE(),Z23),ball:"O1",steps:zoneSteps(Z23,{X2:[38.8,19.6],X1:[25,20],X4:[38,9],X5:[29,8.5],X3:[19,9]},{X4:[42.3,8],X5:[31.5,7.5],X3:[23,8],X2:[36,16],X1:[26,19]},{X1:"X2",X2:"X1",X3:"X4",X4:"X3"},[
+ "The ball-side guard takes the wing. The other guard drops to the free-throw line. The back three shade toward the ball.",
+ "The forward takes the corner. The center fills the ball-side block and the far forward covers the middle of the lane.",
+ "Ball comes back out. Everyone slides back the way they came.",
+ "Back to the top. The two guards pinch together so nothing goes through the middle.",
+ "Same slides on the other side. The near guard takes the wing and the far guard drops to the free-throw line.",
+ "Corner again: forward on the ball, center on the block, far forward in the middle."])},
+{cat:"def",name:"1-2-2 Zone",auto:1,blurb:"One up top, two on the wings, two down low. Good for taking away outside shots.",
+ keys:["Guard your area. Cutters get passed to the next defender, never chased.","The top player pressures the ball and stays out of the corners.","Wings take the ball on their side. The far wing drops to the middle of the lane.","The bottom two cover the corners and the blocks.","Weak spots are the high post and the corners. Talk when someone flashes there.","All five rebound."],
+ opts:["Corner: shown with the low player going out. Option: the wing drops to the corner and the low player stays on the block."],
+ pos:Object.assign(FIVE(),Z122),ball:"O1",steps:zoneSteps(Z122,{X2:[38.8,19.6],X1:[29,21],X3:[22,15],X4:[37,8.5],X5:[26,8.5]},{X4:[42.3,8],X5:[31.5,7.5],X2:[37,14.5],X3:[22,9],X1:[27,18.5]},{X2:"X3",X3:"X2",X4:"X5",X5:"X4"},[
+ "The wing steps out to the ball. The top player drops to the ball-side elbow. The far wing sinks to the middle of the lane.",
+ "The low player takes the corner. The other low player slides to the ball-side block. The wing drops back to help.",
+ "Ball comes back out. Slide back to where you were.",
+ "Back to the top. The top player picks the ball up again.",
+ "Same slides on the other side.",
+ "Corner again: low player on the ball, the other low player on the block."])},
+/* ---------------- PRESSES ---------------- */
+{cat:"press",name:"2-2-1 Press",full:1,blurb:"A three-quarter-court press. Let the ball come in, steer it up the sideline, and trap near half court.",
+ keys:["Let the first pass come in. This press traps the dribbler, not the inbounder.","Front players steer the ball to the sideline. Never let it go middle.","Trap with feet together and hands up. No reaching.","Everyone else reads the passer's eyes and jumps the next pass.","If the ball gets past the trap, sprint back to the paint."],
+ opts:["Where to trap: shown just before half court. Option: trap just after half court, so the half-court line is one more defender.", "After the trap is broken, some coaches drop into a zone and some match up man-to-man. Decide before the game."],
+ pos:Object.assign(PRESS_O(),{X1:[18,72],X2:[33,73],X3:[14,52],X4:[36,52],X5:[25,24]}),ball:"O4",steps:[
+ {n:"Ball comes in",p:"O1",m:{X2:[36,78],X1:[24,73]},tg:{X2:"STEER",X1:"NO MIDDLE"},s:"X2 gets on the dribbler's inside hip and steers him toward the sideline. X1 slides over to take away the middle."},
+ {n:"Steer",d:"O1",m:{O1:[43,65],X2:[40,67],X4:[42,56],X1:[27,69],X3:[21,53],X5:[31,26]},tg:{X2:"STEER",X4:"WAIT"},s:"1 dribbles up the sideline, right where you want him. X4 waits near half court."},
+ {n:"Trap",d:"O1",m:{O1:[44.5,59.5],X2:[42,62],X4:[43.5,56],X1:[30,65],X3:[26,50],X5:[36,30],O4:[24,86],O3:[27,57]},tg:{X2:"TRAP",X4:"TRAP",X1:"BACK PASS",X3:"MIDDLE",X5:"SAFETY"},s:"X4 jumps up and X2 closes. Trap! The sideline is your third defender. X1 takes the pass back, X3 takes the middle, X5 protects the rim."},
+ {n:"Reset",p:"O4",m:{X1:[23,80],X2:[36,70],X4:[36,52],X3:[14,54],X5:[25,24]},s:"He throws it back. That is fine: it used up time. Sprint back into the 2-2-1 and do it again on the other side."}]},
+{cat:"press",name:"1-2-1-1 Diamond Press",full:1,blurb:"A full-court trapping press. High energy and high risk: it goes after the very first catch.",
+ keys:["X1 pressures the inbounder with high hands and forces a pass to the corner.","Trap the first catch right away.","The far wing takes away the middle. The middle player takes the sideline pass.","The back player never gets beat deep.","If they break it, everyone sprints back."],
+ opts:["Shown with X1 pressuring the inbounder. Option: X1 backs off and plays the middle of the floor like a center fielder."],
+ pos:Object.assign(PRESS_O(),{O1:[38,85],O2:[13,82],X1:[30,92],X2:[37,80],X3:[14.5,78],X4:[25,66],X5:[25,34]}),ball:"O4",steps:[
+ {n:"Trap the first catch",p:"O1",m:{O1:[41,86],X1:[37.5,88.5],X2:[39.5,82],X3:[24,79],X4:[38,66],X5:[28,36]},tg:{X1:"TRAP",X2:"TRAP",X3:"MIDDLE",X4:"SIDELINE",X5:"SAFETY"},s:"The ball is caught near the corner. X1 and X2 trap right away. X3 runs to the middle, X4 slides to the sideline, X5 stays deep."},
+ {n:"Ball goes back",p:"O4",m:{O4:[18,88],X3:[15.5,84.5],X1:[21,86.5],X2:[27,78],X4:[13,66],X5:[22,36]},tg:{X3:"TRAP",X1:"TRAP",X2:"MIDDLE",X4:"SIDELINE",X5:"SAFETY"},s:"The pass goes back to the inbounder. X3 meets him and X1 sprints over to trap again. X2 becomes the middle and X4 swings to the new sideline."},
+ {n:"They beat it",p:"O3",m:{O3:[25,58],X5:[25,14],X4:[22,40],X2:[28,46],X1:[22,63],X3:[18,56]},s:"If the ball gets to the middle, the press is over. Everyone sprints to the paint, then finds a man. No fouling from behind."}]}
+];
+const CATS={off:"Offense",def:"Half-court defense",press:"Presses"};
+
+/* ============ ENGINE ============ */
+const $=id=>document.getElementById(id),svg=$("court"),NS="http://www.w3.org/2000/svg";
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sch,frames,k=0,cur={pos:{},tg:{}},ballXY=[0,0],anim=null,auto=false,autoT=0,cat="off",showBub=false,el={},last=0;
+window.SPEED=1;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const T=(x,y)=>sch.full?[94-y,x]:[x,y],inv=(sx,sy)=>sch.full?[sy,94-sx]:[sx,sy];
+const pt=p=>{const q=T(p[0],p[1]);return q[0].toFixed(2)+","+q[1].toFixed(2)};
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const a in attrs)e.setAttribute(a,attrs[a]);parent&&parent.appendChild(e);return e};
+const poly=(pts,close)=>"M"+pts.map(pt).join("L")+(close?"Z":"");
+const arcPts=(cx,cy,r,a0,a1,n)=>{const o=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
+function drawCourt(){
+  const L=sch.full?94:47;svg.innerHTML="";
+  svg.setAttribute("viewBox",sch.full?"-4 -4 102 58":"-4 -5 58 56");
+  mk("defs",{},svg).innerHTML='<marker id="mC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="mk-cut"/></marker><marker id="mP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="mk-pass"/></marker>';
+  let d="",paint="";
+  for(const e of sch.full?[0,1]:[0]){const f=p=>e?[50-p[0],94-p[1]]:p,P=(pts,c)=>poly(pts.map(f),c);
+    paint+=P([[19,0],[19,19],[31,19],[31,0]],true);
+    d+=P([[19,0],[19,19],[31,19],[31,0]])+P(arcPts(25,19,6,0,Math.PI*2,40))+P([[5.25,0],[5.25,5.25]].concat(arcPts(25,5.25,19.75,Math.PI,0,40),[[44.75,0]]))+P([[22,4],[28,4]])+P(arcPts(25,5.25,.75,0,Math.PI*2,16))}
+  d+=poly([[0,0],[50,0],[50,L],[0,L]],true)+(sch.full?poly([[0,47],[50,47]])+poly(arcPts(25,47,6,0,Math.PI*2,40)):poly(arcPts(25,47,6,Math.PI,Math.PI*2,24)));
+  mk("path",{d:paint,class:"cpaint"},svg);mk("path",{d,class:"cline"},svg);
+  el={lk:mk("g",{},svg),L:{},bub:mk("g",{},svg),arr:mk("g",{id:"arrows",class:$("bArr").getAttribute("aria-pressed")==="true"?"":"off"},svg),pl:mk("g",{},svg),p:{},b:{}};
+  const us=sch.cat==="off"?"O":"X";
+  for(const id in sch.pos){
+    if(id[0]==="O")el.b[id]=mk("circle",{r:6,class:"bub"},el.bub);
+    const g=mk("g",{class:"pl "+(id[0]===us?"us":"them"),"data-id":id,tabindex:-1},el.pl);
+    const big=sch.full?1.3:1;mk("circle",{r:1.75*big},g);const t=mk("text",{class:"n",y:.1},g);t.setAttribute("font-size",2.1*big);t.textContent=id[0]==="O"?id[1]:id;
+    if(id[0]==="X")t.setAttribute("font-size",1.75*big);
+    if(sch.link&&id[0]==="X"&&sch.pos["O"+id[1]])el.L[id]=mk("line",{class:"lk"},el.lk);g.tg=mk("text",{class:"tg",y:3.6*big},g);g.tg.setAttribute("font-size",1.55*big);g.addEventListener("pointerdown",dragStart);el.p[id]=g}
+  el.ball=mk("circle",{id:"ball",r:sch.full?1.2:.95},svg);
+}
+function build(){
+  frames=[{pos:clone(sch.pos),ball:sch.ball,tg:sch.tg||{}}];
+  for(const st of sch.steps){const p=frames[frames.length-1],f={pos:clone(p.pos),ball:st.p||p.ball,tg:clone(st.tg||{})};
+    for(const id in st.m||{})f.pos[id]=st.m[id].slice(0,2);frames.push(f)}
+  if(sch.auto)frames.forEach(f=>{let best,bd=1e9;const b=f.pos[f.ball];for(const id in f.pos)if(id[0]==="X"){const d=Math.hypot(f.pos[id][0]-b[0],f.pos[id][1]-b[1]);if(d<bd){bd=d;best=id}}f.tg={[best]:"BALL"}});
+}
+function render(){
+  const O=[];
+  for(const id in cur.pos){const s=T(cur.pos[id][0],cur.pos[id][1]),g=el.p[id];g.setAttribute("transform",`translate(${s[0].toFixed(2)} ${s[1].toFixed(2)})`);
+    g.tg.textContent=cur.tg[id]||"";g.classList.toggle("has",!anim&&frames[k].ball===id);
+    if(el.b[id]){el.b[id].setAttribute("cx",s[0]);el.b[id].setAttribute("cy",s[1]);O.push(id)}}
+  for(const id in el.L){const a=T(...cur.pos[id]),b=T(...cur.pos["O"+id[1]]);const l=el.L[id];l.setAttribute("x1",a[0]);l.setAttribute("y1",a[1]);l.setAttribute("x2",b[0]);l.setAttribute("y2",b[1])}
+  el.bub.style.display=showBub?"":"none";
+  if(showBub)for(const a of O){let bad=false;for(const b of O)if(a!==b&&Math.hypot(cur.pos[a][0]-cur.pos[b][0],cur.pos[a][1]-cur.pos[b][1])<12)bad=true;el.b[a].setAttribute("class","bub"+(bad?" bad":""))}
+  const b=T(ballXY[0],ballXY[1]);el.ball.setAttribute("cx",b[0]+1.35);el.ball.setAttribute("cy",b[1]-1.35);
+}
+const bez=(a,v,b,t)=>v?[(1-t)*(1-t)*a[0]+2*(1-t)*t*v[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*v[1]+t*t*b[1]]:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function trim(pts,a,b){ /* shorten a polyline at both ends so arrows stop at the player circles */
+  const cut=(P,d)=>{while(P.length>1){const l=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]);if(l>d){const t=d/l;P[0]=[P[0][0]+(P[1][0]-P[0][0])*t,P[0][1]+(P[1][1]-P[0][1])*t];break}d-=l;P.shift()}return P};
+  pts=cut(pts.slice(),a);pts=cut(pts.reverse(),b).reverse();return pts}
+function drawArrows(i){
+  el.arr.innerHTML="";if(i<1)return;const st=sch.steps[i-1],A=frames[i-1],B=frames[i];
+  for(const id in st.m||{}){const a=A.pos[id],b=B.pos[id],v=st.m[id][2];if(Math.hypot(b[0]-a[0],b[1]-a[1])<4.2)continue;
+    let pts=[];for(let n=0;n<=20;n++)pts.push(bez(a,v,b,n/20));
+    const scr=(st.sc||[]).includes(id);pts=trim(pts,2,scr?0.4:1.2);if(pts.length<2)continue;
+    if(st.d===id){const z=[pts[0]],n=pts.length;let len=0;for(let j=1;j<n;j++)len+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);
+      const segs=Math.max(2,Math.round(len/1.5));for(let s=1;s<segs;s++){const q=pts[Math.round(s/segs*(n-1)*.82)],r=pts[Math.min(n-1,Math.round(s/segs*(n-1)*.82)+1)],dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1,o=(s%2?1:-1)*.8;z.push([q[0]-dy/l*o,q[1]+dx/l*o])}
+      z.push(pts[Math.round((n-1)*.86)],pts[n-1]);pts=z}
+    const p=mk("path",{d:poly(pts),class:"a-cut"},el.arr);
+    if(scr){const e=pts[pts.length-1],q=pts[pts.length-2],dx=e[0]-q[0],dy=e[1]-q[1],l=Math.hypot(dx,dy)||1;mk("path",{d:poly([[e[0]-dy/l*1.6,e[1]+dx/l*1.6],[e[0]+dy/l*1.6,e[1]-dx/l*1.6]]),class:"a-cut"},el.arr)}
+    else p.setAttribute("marker-end","url(#mC)")}
+  if(st.p){const pts=trim([A.pos[A.ball],B.pos[st.p]],2.2,2.6);if(pts.length>1)mk("path",{d:poly(pts),class:"a-pass","marker-end":"url(#mP)"},el.arr)}
+}
+function setFrame(i,keepArrows){anim=null;k=i;cur.pos=clone(frames[i].pos);cur.tg=frames[i].tg;ballXY=cur.pos[frames[i].ball];if(!keepArrows)drawArrows(i);render();panel()}
+function play(i){
+  if(i>sch.steps.length)return;setFrame(i-1,true);drawArrows(i);cur.tg=frames[i].tg;
+  anim={i,t:0,dur:(sch.full?2.1:1.6)};k=i;panel();
+}
+function tick(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(anim){anim.t+=dt*(reduce?1e3:+$("sSpeed").value*window.SPEED);const p=Math.min(1,anim.t/anim.dur),e=ease(p),st=sch.steps[anim.i-1],A=frames[anim.i-1],B=frames[anim.i];
+    for(const id in st.m||{})cur.pos[id]=bez(A.pos[id],st.m[id][2],B.pos[id],e);
+    ballXY=st.p?bez(A.pos[A.ball],null,cur.pos[st.p],ease(Math.min(1,p/.7))):cur.pos[A.ball];
+    if(p>=1){const i=anim.i;anim=null;cur.pos=clone(B.pos);ballXY=cur.pos[B.ball];panel();
+      if(auto){if(i<sch.steps.length)autoT=setTimeout(()=>auto&&play(i+1),900/+$("sSpeed").value);else setAuto(false)}}
+    render()}
+  requestAnimationFrame(tick);
+}
+function setAuto(v){auto=v;clearTimeout(autoT);$("bAll").setAttribute("aria-pressed",v);$("bAll").textContent=v?"Pause":"Play all"}
+function panel(){
+  const n=sch.steps.length,st=k?sch.steps[k-1]:null;
+  $("stepName").textContent=st?`${k}. ${st.n}`:"Starting spots";
+  $("stepSay").textContent=st?st.s:(sch.cat==="off"?"Find the five numbers. Blue is us. ":"Blue X's are us. Gray numbers are the offense. ")+"Press Next step to begin.";
+  $("bPlay").innerHTML=k>=n&&!anim?"&#8634; Start over":"&#9654; Next step";$("bBack").disabled=k===0;
+  [...$("steps").children].forEach((li,i)=>{const b=li.firstChild;b.classList.toggle("done",i+1<k);if(i+1===k)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+  svg.setAttribute("aria-label",`${sch.name} diagram. ${st?"Step "+k+": "+st.n+". "+st.s:"Starting spots."}`);
+}
+function load(s){
+  setAuto(false);sch=s;build();drawCourt();
+  showBub=!!s.bub;$("bBub").setAttribute("aria-pressed",showBub);$("bBub").hidden=!!s.full;
+  $("kick").textContent=CATS[s.cat]+(s.full?" · full court":"");$("name").textContent=s.name;$("blurb").textContent=s.blurb;
+  $("keys").innerHTML="";s.keys.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("keys").appendChild(li)});
+  $("opts").innerHTML="";(s.opts||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("opts").appendChild(li)});$("optsH").hidden=$("opts").hidden=!(s.opts||[]).length;
+  $("steps").innerHTML="";s.steps.forEach((st,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML="<b></b><span></span>";b.firstChild.textContent=i+1;b.lastChild.textContent=st.n;b.onclick=()=>{setAuto(false);play(i+1)};li.appendChild(b);$("steps").appendChild(li)});
+  [...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===s.name));
+  setFrame(0);
+}
+function setCat(c){cat=c;[...$("tabs").children].forEach(t=>t.setAttribute("aria-selected",t.dataset.c===c));
+  $("chips").innerHTML="";SCHEMES.filter(s=>s.cat===c).forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s.name;b.onclick=()=>load(s);$("chips").appendChild(b)});
+  load(SCHEMES.find(s=>s.cat===c))}
+for(const c in CATS){const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.dataset.c=c;b.textContent=CATS[c];b.onclick=()=>setCat(c);$("tabs").appendChild(b)}
+function next(){if(anim)return;if(k>=sch.steps.length)setFrame(0);else play(k+1)}
+$("bPlay").onclick=()=>{setAuto(false);next()};
+$("bBack").onclick=()=>{setAuto(false);setFrame(Math.max(0,anim?k-1:k-1))};
+$("bReset").onclick=()=>{setAuto(false);setFrame(0)};
+$("bAll").onclick=()=>{if(auto){setAuto(false);return}setAuto(true);if(!anim){if(k>=sch.steps.length)setFrame(0);play(k+1)}};
+$("bArr").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);el.arr.classList.toggle("off",!on)};
+$("bBub").onclick=e=>{showBub=!showBub;e.currentTarget.setAttribute("aria-pressed",showBub);render()};
+$("bFull").onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else{const p=d.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}};
+if(!document.documentElement.requestFullscreen)$("bFull").hidden=true;
+/* drag a player to show a "what if" */
+let drag=null;
+function svgPt(e){const m=svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return inv(p.x,p.y)}
+function dragStart(e){if(anim)return;setAuto(false);drag=e.currentTarget.dataset.id;try{svg.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()}
+svg.addEventListener("pointermove",e=>{if(!drag)return;const p=svgPt(e);if(!p)return;const L=sch.full?97:49;cur.pos[drag]=[Math.max(-2,Math.min(52,p[0])),Math.max(-3,Math.min(L,p[1]))];if(frames[k].ball===drag)ballXY=cur.pos[drag];render()});
+const dragEnd=()=>{drag=null};svg.addEventListener("pointerup",dragEnd);svg.addEventListener("pointercancel",dragEnd);
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;const tag=e.target.tagName;if(tag==="SELECT"||tag==="INPUT")return;
+  if(e.key===" "||e.key==="ArrowRight"){if(tag==="BUTTON"&&e.key===" ")return;e.preventDefault();setAuto(false);next()}
+  else if(e.key==="ArrowLeft"){e.preventDefault();$("bBack").click()}
+  else if(e.key.toLowerCase()==="a")$("bAll").click();
+  else if(e.key.toLowerCase()==="r")$("bReset").click();
+});
+setCat("off");requestAnimationFrame(tick);
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
