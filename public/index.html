@@ -6,111 +6,167 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chalk Talk">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#13203a">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#171d2b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Hoops Chalk Talk</title>
 <style>
 :root{
-  --font-display:"Barlow Condensed","Oswald","Roboto Condensed","Avenir Next Condensed","Arial Narrow","Franklin Gothic Medium","Segoe UI",system-ui,sans-serif;
-  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --bg:#efece3;--card:#fff;--ink:#13203a;--muted:#566076;--line:#d5d0c2;--banner:#13203a;--brand:#e2571c;
-  --us:#1746c9;--them:#5b6472;--ball:#f26a0f;--pass:#b93c00;--cut:#13203a;--gold:#f5b301;
-  --wood:#ecd0a2;--paint:#d9ab6e;--cl:#ffffff;--good:rgba(23,70,201,.13);--bad:rgba(200,30,40,.28);--badline:#c1121f;--focus:#0a66ff;--ok:#157a3c;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --bg:#0f1420;--panel:#171d2b;--line:#252d40;--line2:#36405a;--ink:#eef1f7;--soft:#c9d1e3;--muted:#9aa5bd;
+  --accent:#f26a0f;--accent-ink:#1a0e00;--accent-soft:#f7a268;--ok:#6fd99a;--warn:#ff8f8f;
+  --us:#1746c9;--them:#5b6472;--ball:#f26a0f;--pass:#b93c00;--cut:#13203a;--gold:#f5b301;--shot:#157a3c;
+  --wood:#e9cd9e;--paint:#d8ab6c;--cl:#ffffff;--good:rgba(23,70,201,.13);--bad:rgba(200,30,40,.28);--badline:#c1121f;--focus:#7fb0ff;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0c131f;--card:#162033;--ink:#eef2f8;--muted:#a6b0c4;--line:#2b3850;--banner:#070c15;--brand:#ff7a3d;
-  --us:#3b6cf0;--them:#7b8494;--pass:#ffb37a;--cut:#f4f6fb;--ok:#4fd184;
-  --wood:#5e4526;--paint:#4c3618;--cl:#f1e6d2;--good:rgba(120,160,255,.16);--bad:rgba(255,90,100,.3);--badline:#ff7b84;--focus:#7fb0ff;
-}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.4}
-h1,h2,h3,.disp{font-family:var(--font-display);font-stretch:condensed;letter-spacing:.02em}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.4}
 button,select,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:4px solid var(--focus);outline-offset:2px;border-radius:6px}
-.banner{background:var(--banner);color:#fff;border-bottom:6px solid var(--brand)}
-.banner-in{max-width:1600px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.banner h1{margin:0;font-size:clamp(26px,3.6vw,44px);line-height:1;text-transform:uppercase;font-style:italic;font-weight:800}
-.banner h1 span{color:var(--ball)}
-.teambox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.teambox label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-.teambox select{background:#fff;color:#13203a;font-weight:700;max-width:70vw}
-.mini{min-height:36px;padding:4px 10px;border-radius:8px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:650;cursor:pointer;font-size:14px}
-.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-.tab{min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;cursor:pointer}
-.tab[aria-selected="true"]{background:#fff;color:#13203a;border-color:#fff}
-#bCoach[aria-pressed="true"]{background:var(--gold);color:#2a1e00;border-color:var(--gold)}
-.chips{max-width:1600px;margin:0 auto;padding:12px 18px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:650;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.add{border-style:dashed;border-color:var(--brand);color:var(--brand)}
-main{max-width:1600px;margin:0 auto;padding:12px 18px 36px;display:grid;gap:16px;grid-template-columns:1fr}
-@media (min-width:1000px){main{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
-.card{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-svg#court{display:block;width:100%;height:auto;max-height:76vh;background:var(--wood);touch-action:none;user-select:none;-webkit-user-select:none}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;align-items:center;border-top:2px solid var(--line)}
-.btn{min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:650;cursor:pointer}
-.btn:disabled{opacity:.4;cursor:default}
-.btn.go{background:var(--brand);border-color:var(--brand);color:#fff;font-family:var(--font-display);font-size:22px;letter-spacing:.05em;text-transform:uppercase;padding:6px 22px}
-.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.danger{border-color:var(--badline);color:var(--badline)}
-.ctl .sep{flex:1}
-.ctl label{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
-select,input[type=text],input[type=password],textarea{min-height:46px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);width:auto}
-.side{padding:16px 18px}
-.side .kick{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
-.side h2{margin:2px 0 6px;font-size:clamp(30px,3vw,42px);line-height:1.02;font-weight:800;text-transform:uppercase}
-.side .blurb{margin:0 0 12px;color:var(--muted)}
-.now{padding:12px 14px;border-radius:12px;border-left:6px solid var(--ball);background:color-mix(in srgb,var(--ball) 12%,var(--card));margin-bottom:14px}
-.now h3{margin:0 0 2px;font-size:26px;text-transform:uppercase;line-height:1.05}
-.now p{margin:0;font-size:clamp(18px,1.5vw,21px)}
-.side h4{margin:14px 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-ol.steps button{width:100%;text-align:left;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:600}
-ol.steps button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-family:var(--font-display);font-size:18px}
-ol.steps button[aria-current="step"]{border-color:var(--ball)}
-ol.steps button[aria-current="step"] b{background:var(--ball);color:#fff}
-ol.steps button.done b{background:var(--ink);color:var(--bg)}
-ul.keys{margin:0;padding-left:20px}
-ul.keys li{margin-bottom:5px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 12px;font-size:13.5px;color:var(--muted);border-top:2px solid var(--line)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend svg{width:38px;height:14px}
-.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
-.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
-kbd{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:5px;padding:0 5px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.app[data-mode="view"] .e,.app[data-mode="edit"] .v{display:none!important}
+.grow{flex:1}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:disabled{opacity:.38;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.icon{width:44px;padding:0}
+.btn.warn{color:var(--warn)}
+.btn svg,.tool svg,.playbtn svg{flex:none}
+select,input[type=text],input[type=password],textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:88px;width:100%}
+.cap{margin:0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px;letter-spacing:.01em;white-space:nowrap}
+.brand span{color:var(--accent-soft)}
+#selTeam{font-weight:600;max-width:100%}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.seg button{min-height:36px;padding:0 14px;border-radius:8px;border:0;background:transparent;color:var(--soft);font-weight:600;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+#bCoach[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a1e00}
+.etitle{display:flex;flex-direction:column;min-width:0;flex:1 1 160px}
+.etitle input{min-height:34px;padding:2px 8px;margin-left:-8px;border-color:transparent;background:transparent;font-weight:800;font-size:18px;width:100%}
+.etitle input:hover,.etitle input:focus{border-color:var(--line2);background:var(--bg)}
+.etitle .sub{font-size:12px;color:var(--muted)}
+.save{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.save.ok{color:var(--ok)}.save.err{color:var(--warn);white-space:normal}
+/* rail */
+.rail{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 12px}
+.railv{display:flex;flex-direction:column;gap:8px}
+.plays{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.play{flex:none;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:center}
+.play small{display:none;font-size:12px;font-weight:400;color:var(--muted)}
+.play[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.play.add{border-style:dashed;color:var(--accent-soft)}
+#coachBox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.raile{display:flex;gap:6px;overflow-x:auto}
+.tool{flex:1 0 64px;min-height:58px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--soft);font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px}
+.tool:disabled{opacity:.35;cursor:default}
+.tool[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* stage */
+.stage{position:relative;padding:12px}
+svg#court{display:block;width:100%;height:auto;border-radius:14px;background:var(--wood);touch-action:none;user-select:none;-webkit-user-select:none}
+.bubble{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--panel);border:1px solid var(--line2)}
+.bubble .bh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bubble .br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bb{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;font-size:14px}
+.bb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.bb.warn{color:var(--accent-soft)}
+/* info */
+.info{padding:14px 14px 18px;display:flex;flex-direction:column}
+.info>div{display:flex;flex-direction:column;gap:12px}
+.kick{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft)}
+.info h2{margin:0;font-size:26px;line-height:1.08;font-weight:800}
+.blurb{margin:0;color:var(--soft)}
+.now{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--accent)}
+.now h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-soft)}
+.now p{margin:0;font-size:18px;line-height:1.35;font-weight:500}
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.info details{background:var(--bg)}
+summary{min-height:44px;padding:10px 14px;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+.dbody{padding:0 14px 12px;display:flex;flex-direction:column;gap:8px}
+ul.keys{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.coachrow{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
-/* editor */
-.ed label.f{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:10px 0 3px}
-.ed input[type=text],.ed textarea,.ed select{width:100%}
-.ed textarea{min-height:84px;resize:vertical}
-.stepstrip{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.stepstrip button{min-width:46px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;padding:4px 10px}
-.stepstrip button[aria-pressed="true"]{background:var(--ball);border-color:var(--ball);color:#fff}
-.box{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
-.box h5{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.save{font-size:14px;font-weight:700;color:var(--muted)}
-.save.ok{color:var(--ok)}.save.err{color:var(--badline)}
-.tip{font-size:14px;color:var(--muted);margin:6px 0 0}
-dialog{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--card);color:var(--ink);max-width:min(440px,92vw);width:100%}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-dialog h3{margin:0 0 6px;font-size:28px;text-transform:uppercase}
-dialog p{margin:0 0 10px}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+kbd{font:inherit;font-weight:700;border:1px solid var(--line2);border-radius:5px;padding:0 5px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+label.f input,label.f select{width:100%}
+.card2{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+/* strip */
+.strip{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+.film{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.fc{flex:none;min-width:64px;max-width:150px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.fc b{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fc span{font-size:13px;font-weight:600;line-height:1.15;display:none}
+.fc[aria-current="step"]{border-color:var(--accent)}
+.fc[aria-current="step"] b{color:var(--accent-soft)}
+.fc.add{border-style:dashed;color:var(--soft);font-weight:600;align-items:center}
+.playbtn{width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center}
+.playbtn:disabled{opacity:.4}
+.transport{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.transport select{font-weight:600}
+dialog{border:1px solid var(--line2);border-radius:16px;padding:18px;background:var(--panel);color:var(--ink);max-width:min(440px,92vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:0 0 6px;font-size:22px}
+dialog p{margin:0 0 10px;color:var(--soft)}
 dialog input{width:100%;margin-bottom:12px}
 dialog .row{justify-content:flex-end}
+/* phone: one column, team and coach on the first line, categories on the second, controls at the bottom */
+@media (max-width:899px){
+  .brand,#bFull,.top .grow{display:none!important}
+  #selTeam{flex:1 1 0;min-width:0}
+  .seg{order:5;width:100%}
+  .seg button{flex:1}
+  .film{order:-1}
+  .info{padding-bottom:24px}
+  .save.e{order:6;width:100%}
+  #bReset{display:none}
+  .transport{flex-wrap:nowrap}
+  #view .now{order:-1}
+  .info h2{font-size:20px}
+}
+/* tablet and desktop: court in the middle, panels around it, nothing scrolls but the panels */
+@media (min-width:900px){
+  .app{display:grid;height:100vh;height:100dvh;min-height:0;grid-template-columns:232px minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr) auto}
+  .app[data-mode="edit"]{grid-template-columns:92px minmax(0,1fr) 330px}
+  .top{grid-column:1/-1;flex-wrap:nowrap;padding:6px 16px;min-height:56px}
+  .rail{border-bottom:0;border-right:1px solid var(--line);overflow-y:auto;padding:14px 12px}
+  .plays{flex-direction:column;overflow:visible}
+  .play{border-radius:12px;min-height:58px;border-color:transparent;background:transparent}
+  .play small{display:block}
+  .play[aria-pressed="true"]{background:var(--bg);color:var(--ink);border-color:var(--ink)}
+  .play[aria-pressed="true"] small{color:var(--muted)}
+  #coachBox{flex-direction:column;align-items:stretch;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line2)}
+  .raile{flex-direction:column;overflow:visible}
+  .tool{flex:none;min-height:62px}
+  .stage{display:flex;align-items:center;justify-content:center;min-height:0;padding:14px}
+  svg#court{width:auto;height:100%;max-width:100%}
+  .bubble{position:absolute;margin:0;left:50%;bottom:22px;transform:translateX(-50%);box-shadow:0 12px 32px rgba(0,0,0,.45);width:max-content;max-width:min(560px,92%)}
+  .bubble .br{display:flex;flex-wrap:wrap;justify-content:center}
+  .info{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:18px}
+  .info h2{font-size:28px}
+  .strip{position:static;grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto;padding:14px 16px;gap:12px}
+  .film{grid-column:auto}
+  .fc{min-width:124px;max-width:150px;min-height:92px;justify-content:space-between;padding:10px 12px}
+  .fc span{display:block}
+  .playbtn{width:64px;height:64px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* court */
 .cline{fill:none;stroke:var(--cl);stroke-width:.33;stroke-linejoin:round}
 .cpaint{fill:var(--paint)}
 .pl{cursor:grab}
 .pl circle{stroke:#fff;stroke-width:.3}
 .pl.us circle{fill:var(--us)}.pl.them circle{fill:var(--them)}
-.pl text.n{fill:#fff;font-family:var(--font-display);font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pl text.tg{fill:var(--ink);stroke:var(--wood);stroke-width:.55;paint-order:stroke;font-family:var(--font-display);font-weight:800;text-anchor:middle;letter-spacing:.03em;pointer-events:none}
-.pl.has circle{stroke:var(--ball);stroke-width:.5}
+.pl text.n{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pl text.tg{fill:var(--cut);stroke:var(--wood);stroke-width:.55;paint-order:stroke;font-weight:800;text-anchor:middle;letter-spacing:.03em;pointer-events:none}
+.pl.has circle{stroke:var(--ball);stroke-width:.55}
 .pl.sel circle{stroke:var(--gold);stroke-width:.7;stroke-dasharray:1 .6}
 #ball{fill:var(--ball);stroke:#5a2500;stroke-width:.22;pointer-events:none}
 .bub{fill:var(--good);stroke:var(--us);stroke-width:.15;stroke-dasharray:.8 .6}
@@ -118,125 +174,111 @@ dialog .row{justify-content:flex-end}
 .lk{stroke:var(--us);stroke-width:.3;stroke-dasharray:.25 .7;stroke-linecap:round;opacity:.85}
 .a-cut{fill:none;stroke:var(--cut);stroke-width:.42;stroke-linecap:round;stroke-linejoin:round}
 .a-pass{fill:none;stroke:var(--pass);stroke-width:.42;stroke-dasharray:1.3 1;stroke-linecap:round}
+.a-shot{fill:none;stroke:var(--shot);stroke-width:.45;stroke-dasharray:.3 .9;stroke-linecap:round}
 .mk-cut{fill:var(--cut)}.mk-pass{fill:var(--pass)}
 .ghost{fill:none;stroke:var(--cut);stroke-width:.25;stroke-dasharray:.6 .5;opacity:.7;pointer-events:none}
 .trail{fill:none;stroke:var(--gold);stroke-width:.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .handle{fill:var(--gold);stroke:#2a1e00;stroke-width:.25;cursor:grab}
 #arrows.off{display:none}
-:fullscreen{background:var(--bg);overflow:auto}
-@media (max-width:640px){.tabs{margin-left:0}.btn.go{flex:1}}
+:fullscreen{background:var(--bg)}
 </style>
 </head>
 <body>
-<header class="banner"><div class="banner-in">
-  <h1>Hoops <span>Chalk Talk</span></h1>
-  <div class="teambox">
-    <label for="selTeam">Team</label><select id="selTeam" aria-label="Team"></select>
-    <span id="teamTools" class="row" hidden>
-      <button type="button" class="mini" id="bTeamNew">New team</button>
-      <button type="button" class="mini" id="bTeamRen">Rename</button>
-      <button type="button" class="mini" id="bTeamDel">Delete</button>
-    </span>
+<div class="app" id="app" data-mode="view">
+<header class="top">
+  <div class="brand v">Hoops <span>Chalk Talk</span></div>
+  <select id="selTeam" class="v" aria-label="Team"></select>
+  <div class="seg v" id="tabs" role="tablist" aria-label="Category"></div>
+  <span class="grow v"></span>
+  <button type="button" class="btn v" id="bFull">Full screen</button>
+  <button type="button" class="btn v" id="bCoach" aria-pressed="false">Coach</button>
+
+  <button type="button" class="btn icon e" id="bBackE" aria-label="Back to playbook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="etitle e"><input type="text" id="inName" aria-label="Play name" maxlength="60"><div class="sub" id="eSub"></div></div>
+  <span class="save e" id="saveE" aria-live="polite"></span>
+  <button type="button" class="btn icon e" id="bUndo" aria-label="Undo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-2"/></svg></button>
+  <button type="button" class="btn icon e" id="bRedo" aria-label="Redo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 000 10h2"/></svg></button>
+  <button type="button" class="btn go e" id="bDone">Done</button>
+</header>
+
+<aside class="rail">
+  <div class="railv v">
+    <h3 class="cap">Playbook</h3>
+    <div class="plays" id="chips" aria-label="Plays"></div>
+    <div id="coachBox" hidden>
+      <button type="button" class="play add" id="bNew">+ New play</button>
+      <select id="selLib" aria-label="Add a play from the library"></select>
+      <h3 class="cap">Team</h3>
+      <div class="row"><button type="button" class="btn" id="bTeamNew">New</button><button type="button" class="btn" id="bTeamRen">Rename</button><button type="button" class="btn warn" id="bTeamDel">Delete</button></div>
+    </div>
   </div>
-  <div class="tabs" role="tablist" aria-label="Category" id="tabs"></div>
-  <button type="button" class="tab" id="bCoach" aria-pressed="false">Coach</button>
-</div></header>
-<div class="chips" id="chips" aria-label="Plays"></div>
-<main>
-  <section class="card">
-    <svg id="court" role="img" aria-label="Basketball court diagram"></svg>
-    <div class="ctl" id="ctlView">
-      <button type="button" class="btn" id="bBack" aria-label="Back one step">&#9664; Back</button>
-      <button type="button" class="btn go" id="bPlay">&#9654; Next step</button>
-      <button type="button" class="btn" id="bAll" aria-pressed="false">Play all</button>
-      <button type="button" class="btn" id="bReset">Restart</button>
-      <span class="sep"></span>
-      <label>Speed <select id="sSpeed"><option value=".55">Slow</option><option value="1" selected>Normal</option><option value="1.7">Fast</option></select></label>
+  <div class="raile e" id="tools">
+    <button type="button" class="tool" id="bAddO"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>Offense</button>
+    <button type="button" class="tool" id="bAddX"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Defense</button>
+    <button type="button" class="tool" id="bCourt" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M12 6v12"/></svg>Full court</button>
+    <button type="button" class="tool" id="bPrev"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg>This step</button>
+    <button type="button" class="tool" id="bDelStep"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete step</button>
+  </div>
+</aside>
+
+<section class="stage" id="stage">
+  <svg id="court" role="img" aria-label="Basketball court diagram"></svg>
+  <div class="bubble" id="bubble" hidden></div>
+</section>
+
+<aside class="info">
+  <div class="v" id="view">
+    <div><div class="kick" id="kick"></div><h2 id="name"></h2></div>
+    <div class="now" aria-live="polite"><h3 id="stepName"></h3><p id="stepSay"></p></div>
+    <p class="blurb" id="blurb"></p>
+    <details id="dKeys"><summary>Teaching points</summary><div class="dbody"><ul class="keys" id="keys"></ul></div></details>
+    <details id="dOpts"><summary>Coach&rsquo;s options</summary><div class="dbody"><ul class="keys" id="opts"></ul></div></details>
+    <div class="row">
       <button type="button" class="btn" id="bArr" aria-pressed="true">Arrows</button>
       <button type="button" class="btn" id="bBub" aria-pressed="false">Spacing bubbles</button>
-      <button type="button" class="btn" id="bFull">Full screen</button>
     </div>
-    <div class="legend" aria-hidden="true">
-      <span><i class="dot" style="background:var(--us)"></i>Our team</span>
-      <span><i class="dot" style="background:var(--them)"></i>Other team</span>
-      <span><svg viewBox="0 0 38 14"><path d="M2 7H30" class="a-cut" style="stroke-width:2.5"/><path d="M28 2l8 5-8 5z" class="mk-cut"/></svg>Cut / move</span>
-      <span><svg viewBox="0 0 38 14"><path d="M2 7H30" class="a-pass" style="stroke-width:2.5;stroke-dasharray:5 4"/><path d="M28 2l8 5-8 5z" class="mk-pass"/></svg>Pass</span>
-      <span><svg viewBox="0 0 38 14"><path d="M2 7l4-5 5 10 5-10 5 10 4-5h6" class="a-cut" style="stroke-width:2.2"/><path d="M28 2l8 5-8 5z" class="mk-cut"/></svg>Dribble</span>
-      <span><svg viewBox="0 0 38 14"><path d="M2 7H32M32 1V13" class="a-cut" style="stroke-width:2.5"/></svg>Screen</span>
-    </div>
-  </section>
-
-  <section class="card side" id="view">
-    <div class="kick" id="kick"></div>
-    <h2 id="name"></h2>
-    <p class="blurb" id="blurb"></p>
-    <div class="now" aria-live="polite"><h3 id="stepName"></h3><p id="stepSay"></p></div>
-    <h4 id="stepsH">Steps</h4>
-    <ol class="steps" id="steps"></ol>
-    <h4 id="keysH">Teaching points</h4>
-    <ul class="keys" id="keys"></ul>
-    <h4 id="optsH">Coach&rsquo;s options</h4>
-    <ul class="keys" id="opts"></ul>
-    <div class="coachrow row" id="playTools" hidden>
-      <button type="button" class="btn" id="bEdit">Edit play</button>
+    <div class="row" id="playTools" hidden>
+      <button type="button" class="btn go" id="bEdit">Edit play</button>
       <button type="button" class="btn" id="bDup">Duplicate</button>
-      <button type="button" class="btn danger" id="bDel">Delete play</button>
+      <button type="button" class="btn warn" id="bDel">Delete</button>
       <span class="save" id="saveV"></span>
     </div>
     <p class="hint" id="hintV">Drag any player to show a &ldquo;what if&rdquo;. Keys: <kbd>Space</kbd> next step, <kbd>&larr;</kbd> back, <kbd>A</kbd> play all, <kbd>R</kbd> restart.</p>
     <p class="hint" id="offNote" hidden>Showing the built-in plays. Saved teams and the play designer work on the team website.</p>
-  </section>
-
-  <section class="card side ed" id="editor" hidden>
-    <div class="row" style="justify-content:space-between">
-      <div class="kick">Play designer</div><span class="save" id="saveE" aria-live="polite"></span>
+  </div>
+  <div class="e" id="editor">
+    <div class="kick" id="stepHead">Starting spots</div>
+    <p class="hint" id="tipStart">Drag players to where they start. Tap a player for more. Add or remove players with the buttons by the court.</p>
+    <div id="stepFields" style="display:flex;flex-direction:column;gap:12px">
+      <label class="f">Step name<input type="text" id="inStepName" maxlength="50"></label>
+      <label class="f">What to say<textarea id="inStepSay" maxlength="400"></textarea></label>
+      <p class="hint">Draw first, label second: drag a player along his route, then pick what the move is. Drag the gold dot to bend a path.</p>
     </div>
-    <label class="f" for="inName">Play name</label><input type="text" id="inName" maxlength="60">
-    <label class="f" for="selCat">Category</label><select id="selCat"><option value="off">Offense</option><option value="def">Defense</option><option value="press">Presses</option></select>
-    <h4>Steps</h4>
-    <div class="stepstrip" id="strip"></div>
-    <div class="box" id="boxStart">
-      <h5>Starting spots</h5>
-      <p class="tip">Drag players to where they start. Tap a player to select him.</p>
-      <div class="row">
-        <button type="button" class="btn" id="bAddO">+ Offense</button>
-        <button type="button" class="btn" id="bAddX">+ Defense</button>
-        <button type="button" class="btn" id="bCourt" aria-pressed="false">Full court</button>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <button type="button" class="btn" id="bGive">Give him the ball</button>
-        <button type="button" class="btn danger" id="bRemove">Remove player</button>
-      </div>
+    <div class="card2">
+      <div style="font-weight:700" id="selHead">No player selected</div>
+      <div class="hint" id="selInfo">Tap a player on the court.</div>
+      <label class="f">Label under him on this step (optional)<input type="text" id="inTag" maxlength="16" placeholder="e.g. HELP, TRAP"></label>
     </div>
-    <div class="box" id="boxStep">
-      <h5 id="stepHead">Step</h5>
-      <label class="f" for="inStepName">Step name</label><input type="text" id="inStepName" maxlength="50">
-      <label class="f" for="inStepSay">What to say</label><textarea id="inStepSay" maxlength="400"></textarea>
-      <p class="tip">Drag a player along the route you want. The path follows your finger. Tap a player to select him, then set his move below. Drag the gold dot to bend a path.</p>
-      <div class="row" style="margin-top:8px" role="group" aria-label="Move type">
-        <button type="button" class="btn" id="bCut">Cut</button>
-        <button type="button" class="btn" id="bDrib">Dribble</button>
-        <button type="button" class="btn" id="bScr">Screen</button>
-        <button type="button" class="btn" id="bStraight">Straighten</button>
-        <button type="button" class="btn" id="bClear">Clear move</button>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <button type="button" class="btn" id="bPass">Pass to him</button>
-        <button type="button" class="btn" id="bNoPass">No pass</button>
-        <button type="button" class="btn" id="bPrev">&#9654; Preview step</button>
-        <button type="button" class="btn danger" id="bDelStep">Delete step</button>
-      </div>
-    </div>
-    <div class="box">
-      <h5 id="selHead">No player selected</h5>
-      <label class="f" for="inTag">Label under him on this step (optional)</label><input type="text" id="inTag" maxlength="16" placeholder="e.g. HELP, TRAP">
-    </div>
-    <label class="f" for="inBlurb">Short description</label><textarea id="inBlurb" maxlength="300"></textarea>
-    <label class="f" for="taKeys">Teaching points (one per line)</label><textarea id="taKeys" maxlength="1200"></textarea>
-    <div class="row" style="margin-top:14px"><button type="button" class="btn go" id="bDone">Done</button></div>
+    <details id="dPlay"><summary>Play details</summary><div class="dbody">
+      <label class="f">Category<select id="selCat"><option value="off">Offense</option><option value="def">Defense</option><option value="press">Presses</option></select></label>
+      <label class="f">Short description<textarea id="inBlurb" maxlength="300"></textarea></label>
+      <label class="f">Teaching points (one per line)<textarea id="taKeys" maxlength="1200"></textarea></label>
+    </div></details>
     <p class="hint">Changes save automatically to the team&rsquo;s playbook online.</p>
-  </section>
-</main>
+  </div>
+</aside>
+
+<footer class="strip">
+  <button type="button" class="playbtn" id="bPlay" aria-label="Next step"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+  <div class="film" id="film" aria-label="Steps"></div>
+  <div class="transport v">
+    <button type="button" class="btn icon" id="bBack" aria-label="Back one step"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <select id="sSpeed" aria-label="Speed"><option value=".55">Slow</option><option value="1" selected>Normal</option><option value="1.7">Fast</option></select>
+    <button type="button" class="btn" id="bAll" aria-pressed="false">Play all</button>
+    <button type="button" class="btn" id="bReset">Restart</button>
+  </div>
+</footer>
+</div>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form id="dlgForm">
@@ -251,7 +293,8 @@ dialog .row{justify-content:flex-end}
 /* ============ BUILT-IN PLAYS ============
  Court is in feet: x 0-50 across, y 0 = baseline under the basket. Hoop at (25, 5.25).
  pos: starting spots. O = offense (numbers), X = defense.  ball: who starts with it.
- steps: n name, s what to say, m moves {id:[x,y,via]}, p pass to, d dribbler, sc screeners, tg labels.
+ steps: n name, s what to say, m moves {id:[x,y,via]}, p pass to, d dribbler, sc screeners, ho handoff mover,
+        shot shooter, dl {id: late start 0-1}, tg labels.
  via is either one bend point [x,y] or a drawn route {pts:[[x,y],...]}.
  Plays without hide:1 seed the first team's playbook; hide:1 plays are the coach's library. */
 const FIVE=()=>({O1:[25,30],O2:[42,21],O3:[8,21],O4:[45,5.5],O5:[5,5.5]});
@@ -411,11 +454,12 @@ const SEED=[{id:"ca-4th-grade-marathon",name:"CA 4th Grade (Marathon)",plays:SCH
 const LIBRARY=SCHEMES.filter(s=>s.hide).map(s=>{const c=clone(s);delete c.hide;return c});
 
 /* ============ STATE ============ */
-const $=id=>document.getElementById(id),svg=$("court"),NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id),svg=$("court"),NS="http://www.w3.org/2000/svg",app=$("app");
 const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wide=()=>window.matchMedia&&matchMedia("(min-width:900px)").matches;
 let db={rev:0,teams:null},teams=[],team=null,online=false,coach=null,cat="off";
 let sch,frames,k=0,cur={pos:{},tg:{}},ballId=null,ballXY=null,anim=null,auto=false,autoT=0,showBub=false,el={},last=0;
-let edit=null,saveT=0;
+let edit=null,saveT=0,hist=[],redo=[],stable="",lastPush=0;
 window.SPEED=1;
 const EMPTY=c=>({id:"",cat:c,name:"No plays yet",blurb:"This team has no plays in this category.",keys:[],pos:{},ball:null,steps:[],empty:1});
 
@@ -426,6 +470,8 @@ const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const
 const poly=(pts,close)=>"M"+pts.map(pt).join("L")+(close?"Z":"");
 const arcPts=(cx,cy,r,a0,a1,n)=>{const o=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const lerp2=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const clamp01=v=>Math.max(0,Math.min(1,v));
 function drawCourt(){
   const L=sch.full?94:47;svg.innerHTML="";
   svg.setAttribute("viewBox",sch.full?"-4 -4 102 58":"-4 -5 58 56");
@@ -450,11 +496,21 @@ function drawCourt(){
   el.trail=mk("path",{class:"trail"},svg);
   el.handle=mk("circle",{class:"handle",r:sch.full?1.5:1.15},svg);el.handle.style.display="none";el.handle.addEventListener("pointerdown",handleStart);
 }
+const hoopFor=p=>sch.full&&p[1]>47?[25,88.75]:[25,5.25];
+const ballSpot=f=>f.ball==="@hoop"?f.hoop:(f.pos[f.ball]||null);
 function build(){
-  frames=[{pos:clone(sch.pos),ball:sch.ball,tg:sch.tg||{}}];
-  for(const st of sch.steps){const p=frames[frames.length-1],f={pos:clone(p.pos),ball:st.p&&p.pos[st.p]?st.p:p.ball,tg:clone(st.tg||{})};
-    for(const id in st.m||{})if(f.pos[id])f.pos[id]=st.m[id].slice(0,2);frames.push(f)}
-  if(sch.auto)frames.forEach(f=>{let best,bd=1e9;const b=f.pos[f.ball];if(!b)return;for(const id in f.pos)if(id[0]==="X"){const d=dist(f.pos[id],b);if(d<bd){bd=d;best=id}}if(best)f.tg={[best]:"BALL"}});
+  frames=[{pos:clone(sch.pos),ball:sch.ball,hoop:null,tg:sch.tg||{}}];
+  for(const st of sch.steps){const p=frames[frames.length-1],f={pos:clone(p.pos),ball:p.ball,hoop:p.hoop,tg:clone(st.tg||{})};
+    for(const id in st.m||{})if(f.pos[id])f.pos[id]=st.m[id].slice(0,2);
+    if(st.p&&f.pos[st.p])f.ball=st.p;
+    f.h1=f.ball;
+    if(st.ho&&f.pos[st.ho]){ /* handoff: the mover gives the ball to the nearest teammate, or takes it if he arrives without it */
+      if(f.ball===st.ho){let best=null,bd=1e9;for(const id in f.pos)if(id!==st.ho&&id[0]===st.ho[0]){const d=dist(f.pos[id],f.pos[st.ho]);if(d<bd){bd=d;best=id}}if(best)f.ball=best}
+      else f.ball=st.ho}
+    f.h2=f.ball;
+    if(st.shot&&f.pos[st.shot]){f.hoop=hoopFor(f.pos[st.shot]);f.ball="@hoop"}
+    frames.push(f)}
+  if(sch.auto)frames.forEach(f=>{let best,bd=1e9;const b=ballSpot(f);if(!b)return;for(const id in f.pos)if(id[0]==="X"){const d=dist(f.pos[id],b);if(d<bd){bd=d;best=id}}if(best)f.tg={[best]:"BALL"}});
 }
 /* a move's route as a list of points: straight, one bend (quadratic), or a drawn path (smoothed) */
 function pathPts(a,mv,b){
@@ -462,10 +518,10 @@ function pathPts(a,mv,b){
   if(v&&v.pts){let p=[a].concat(v.pts,[b]);
     for(let n=0;n<2;n++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const A=p[i],B=p[i+1];q.push([.75*A[0]+.25*B[0],.75*A[1]+.25*B[1]],[.25*A[0]+.75*B[0],.25*A[1]+.75*B[1]])}q.push(p[p.length-1]);p=q}
     return p}
-  const o=[];for(let n=0;n<=20;n++){const t=n/20;o.push(v?[(1-t)*(1-t)*a[0]+2*(1-t)*t*v[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*v[1]+t*t*b[1]]:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}
+  const o=[];for(let n=0;n<=20;n++){const t=n/20;o.push(v?[(1-t)*(1-t)*a[0]+2*(1-t)*t*v[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*v[1]+t*t*b[1]]:lerp2(a,b,t))}
   return o}
 function along(pts,t){let L=0;const ls=[];for(let i=1;i<pts.length;i++){ls.push(dist(pts[i],pts[i-1]));L+=ls[i-1]}
-  let d=t*L;for(let i=0;i<ls.length;i++){if(d<=ls[i]||i===ls.length-1){const u=ls[i]?Math.min(1,d/ls[i]):1;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*u,pts[i][1]+(pts[i+1][1]-pts[i][1])*u]}d-=ls[i]}return pts[0]}
+  let d=t*L;for(let i=0;i<ls.length;i++){if(d<=ls[i]||i===ls.length-1){const u=ls[i]?Math.min(1,d/ls[i]):1;return lerp2(pts[i],pts[i+1],u)}d-=ls[i]}return pts[0]}
 function render(){
   const O=[];
   for(const id in cur.pos){const g=el.p[id];if(!g)continue;const s=T(cur.pos[id][0],cur.pos[id][1]);g.setAttribute("transform",`translate(${s[0].toFixed(2)} ${s[1].toFixed(2)})`);
@@ -474,12 +530,13 @@ function render(){
   for(const id in el.L){const o=cur.pos["O"+id.slice(1)];if(!o||!cur.pos[id])continue;const a=T(...cur.pos[id]),b=T(...o),l=el.L[id];l.setAttribute("x1",a[0]);l.setAttribute("y1",a[1]);l.setAttribute("x2",b[0]);l.setAttribute("y2",b[1])}
   el.bub.style.display=showBub&&!edit?"":"none";
   if(showBub)for(const a of O){let bad=false;for(const b of O)if(a!==b&&dist(cur.pos[a],cur.pos[b])<12)bad=true;el.b[a].setAttribute("class","bub"+(bad?" bad":""))}
-  if(ballXY){const b=T(ballXY[0],ballXY[1]);el.ball.style.display="";el.ball.setAttribute("cx",b[0]+1.35);el.ball.setAttribute("cy",b[1]-1.35)}else el.ball.style.display="none";
+  if(ballXY){const b=T(ballXY[0],ballXY[1]),o=ballId==="@hoop"&&!anim?0:1.35;el.ball.style.display="";el.ball.setAttribute("cx",b[0]+o);el.ball.setAttribute("cy",b[1]-o)}else el.ball.style.display="none";
 }
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function trim(pts,a,b){
-  const cut=(P,d)=>{while(P.length>1){const l=dist(P[1],P[0]);if(l>d){const t=d/l;P[0]=[P[0][0]+(P[1][0]-P[0][0])*t,P[0][1]+(P[1][1]-P[0][1])*t];break}d-=l;P.shift()}return P};
+  const cut=(P,d)=>{while(P.length>1){const l=dist(P[1],P[0]);if(l>d){const t=d/l;P[0]=lerp2(P[0],P[1],t);break}d-=l;P.shift()}return P};
   pts=cut(pts.slice(),a);pts=cut(pts.reverse(),b).reverse();return pts}
+function tick2(pts,at){const n=pts.length,i=Math.min(n-2,Math.max(0,Math.round((n-1)*at))),q=pts[i],r=pts[i+1],dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1;return poly([[q[0]-dy/l*1.1,q[1]+dx/l*1.1],[q[0]+dy/l*1.1,q[1]-dx/l*1.1]])}
 function drawArrows(i){
   el.arr.innerHTML="";el.gh.innerHTML="";if(i<1||!sch.steps[i-1])return;const st=sch.steps[i-1],A=frames[i-1],B=frames[i];
   for(const id in st.m||{}){const a=A.pos[id],b=B.pos[id];if(!a||!b)continue;if(dist(a,b)<(edit?1.5:4.2))continue;
@@ -491,22 +548,30 @@ function drawArrows(i){
     const p=mk("path",{d:poly(pts),class:"a-cut"},el.arr);
     if(scr){const e=pts[pts.length-1],q=pts[pts.length-2],dx=e[0]-q[0],dy=e[1]-q[1],l=Math.hypot(dx,dy)||1;mk("path",{d:poly([[e[0]-dy/l*1.6,e[1]+dx/l*1.6],[e[0]+dy/l*1.6,e[1]-dx/l*1.6]]),class:"a-cut"},el.arr)}
     else p.setAttribute("marker-end","url(#mC)");
+    if(st.ho===id&&st.d!==id){mk("path",{d:tick2(pts,.72),class:"a-cut"},el.arr);mk("path",{d:tick2(pts,.84),class:"a-cut"},el.arr)}
     if(edit){const s=T(b[0],b[1]);mk("circle",{class:"ghost",cx:s[0],cy:s[1],r:sch.full?2.2:1.75},el.gh)}}
-  if(st.p&&A.pos[A.ball]&&B.pos[st.p]){const pts=trim([A.pos[A.ball],B.pos[st.p]],2.2,2.6);if(pts.length>1)mk("path",{d:poly(pts),class:"a-pass","marker-end":"url(#mP)"},el.arr)}
+  const from=ballSpot(A);
+  if(st.p&&from&&B.pos[st.p]){const pts=trim([from,B.pos[st.p]],A.ball==="@hoop"?1:2.2,2.6);if(pts.length>1)mk("path",{d:poly(pts),class:"a-pass","marker-end":"url(#mP)"},el.arr)}
+  if(st.shot&&B.pos[st.shot]&&B.hoop){const pts=trim([B.pos[st.shot],B.hoop],2.2,1.6);if(pts.length>1)mk("path",{d:poly(pts),class:"a-shot"},el.arr);const h=T(B.hoop[0],B.hoop[1]);mk("circle",{class:"a-shot",cx:h[0],cy:h[1],r:1.6,style:"stroke-dasharray:none"},el.arr)}
 }
-function setFrame(i,keepArrows){anim=null;k=i;cur.pos=clone(frames[i].pos);cur.tg=frames[i].tg;ballId=frames[i].ball;ballXY=cur.pos[ballId]||null;if(!keepArrows)drawArrows(i);render();panel()}
+function setFrame(i,keepArrows){anim=null;k=i;cur.pos=clone(frames[i].pos);cur.tg=frames[i].tg;ballId=frames[i].ball;ballXY=ballSpot(frames[i]);if(!keepArrows)drawArrows(i);render();panel()}
 function play(i,done){
   if(i>sch.steps.length)return;setFrame(i-1,true);drawArrows(i);cur.tg=frames[i].tg;
   const st=sch.steps[i-1],A=frames[i-1],B=frames[i],paths={};
   for(const id in st.m||{})if(A.pos[id])paths[id]=pathPts(A.pos[id],st.m[id],B.pos[id]);
-  anim={i,t:0,dur:(sch.full?2.1:1.6),paths,done};k=i;panel();
+  anim={i,t:0,dur:(sch.full?2.1:1.6)+(st.shot?.5:0),paths,done};k=i;panel();
 }
 function tick(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(anim){anim.t+=dt*(reduce?1e3:+$("sSpeed").value*window.SPEED);const p=Math.min(1,anim.t/anim.dur),e=ease(p),st=sch.steps[anim.i-1],A=frames[anim.i-1],B=frames[anim.i];
-    for(const id in anim.paths)cur.pos[id]=along(anim.paths[id],e);
-    ballXY=st.p&&cur.pos[st.p]&&A.pos[A.ball]?(q=>[A.pos[A.ball][0]+(cur.pos[st.p][0]-A.pos[A.ball][0])*q,A.pos[A.ball][1]+(cur.pos[st.p][1]-A.pos[A.ball][1])*q])(ease(Math.min(1,p/.7))):(cur.pos[A.ball]||null);
-    if(p>=1){const i=anim.i,done=anim.done;anim=null;cur.pos=clone(B.pos);ballId=B.ball;ballXY=cur.pos[ballId]||null;panel();
+  if(anim){anim.t+=dt*(reduce?1e3:+$("sSpeed").value*window.SPEED);const p=Math.min(1,anim.t/anim.dur),st=sch.steps[anim.i-1],A=frames[anim.i-1],B=frames[anim.i];
+    for(const id in anim.paths){const dl=(st.dl||{})[id]||0;cur.pos[id]=along(anim.paths[id],ease(clamp01((p-dl)/(1-dl))))}
+    const at=id=>id==="@hoop"?A.hoop:cur.pos[id];
+    let b=at(A.ball)||null;
+    if(st.p&&cur.pos[st.p]&&b)b=lerp2(b,cur.pos[st.p],ease(clamp01(p/.55)));
+    if(B.h2!==B.h1&&cur.pos[B.h2]&&p>.78){const src=at(B.h1)||b;if(src)b=lerp2(src,cur.pos[B.h2],clamp01((p-.78)/.12))}
+    if(st.shot&&cur.pos[st.shot]&&B.hoop&&p>.7)b=lerp2(cur.pos[st.shot],B.hoop,ease(clamp01((p-.7)/.3)));
+    ballXY=b;
+    if(p>=1){const i=anim.i,done=anim.done;anim=null;cur.pos=clone(B.pos);ballId=B.ball;ballXY=ballSpot(B);panel();
       if(done)done();
       else if(auto){if(i<sch.steps.length)autoT=setTimeout(()=>auto&&play(i+1),900/+$("sSpeed").value);else setAuto(false)}}
     render()}
@@ -514,55 +579,63 @@ function tick(ts){
 }
 function setAuto(v){auto=v;clearTimeout(autoT);$("bAll").setAttribute("aria-pressed",v);$("bAll").textContent=v?"Pause":"Play all"}
 
+/* ============ FILMSTRIP ============ */
+function renderFilm(){
+  const f=$("film");f.innerHTML="";
+  const card=(tag,name,idx)=>{const b=document.createElement("button");b.type="button";b.className="fc";b.dataset.i=idx;b.innerHTML="<b></b><span></span>";b.firstChild.textContent=tag;b.lastChild.textContent=name;
+    b.onclick=()=>{if(anim)return;setAuto(false);if(edit){edit.step=idx;edit.sel=null;showEdit()}else if(idx)play(idx);else setFrame(0)};f.appendChild(b)};
+  card("Start",sch.empty?"":"Starting spots",0);
+  sch.steps.forEach((st,i)=>card("Step "+(i+1),st.n||"",i+1));
+  if(edit){const b=document.createElement("button");b.type="button";b.className="fc add";b.id="bAddStep";b.textContent="+ Add step";b.onclick=()=>{sch.steps.push({n:"Step "+(sch.steps.length+1),s:""});edit.step=sch.steps.length;edit.sel=null;commit()};f.appendChild(b)}
+  markFilm(false);
+}
+function markFilm(scroll){const at=edit?edit.step:k;[...$("film").children].forEach(b=>{if(+b.dataset.i===at&&b.dataset.i!==undefined){b.setAttribute("aria-current","step");if(scroll&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center",behavior:reduce?"auto":"smooth"})}else b.removeAttribute("aria-current")})}
+
 /* ============ VIEWER PANEL ============ */
 function panel(){
   if(edit)return;
   const n=sch.steps.length,st=k?sch.steps[k-1]:null;
-  $("stepName").textContent=st?`${k}. ${st.n||"Step "+k}`:(sch.empty?"Nothing here yet":"Starting spots");
-  $("stepSay").textContent=st?(st.s||""):sch.empty?(coach?"Use + New play to design one, or add one from the library.":"Check back after your coach adds some."):(sch.cat==="off"?"Find the numbers. Blue is us. ":"Blue X's are us. Gray numbers are the offense. ")+(n?"Press Next step to begin.":"");
-  $("bPlay").innerHTML=k>=n&&!anim&&n?"&#8634; Start over":"&#9654; Next step";$("bBack").disabled=k===0;$("bPlay").disabled=$("bAll").disabled=!n;
-  [...$("steps").children].forEach((li,i)=>{const b=li.firstChild;b.classList.toggle("done",i+1<k);if(i+1===k)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+  $("stepName").textContent=st?`Step ${k} of ${n} · ${st.n||""}`:(sch.empty?"Nothing here yet":"Starting spots");
+  $("stepSay").textContent=st?(st.s||""):sch.empty?(coach?"Use + New play to design one, or add one from the library.":"Check back after your coach adds some."):(sch.cat==="off"?"Find the numbers. Blue is us. ":"Blue X's are us. Gray numbers are the offense. ")+(n?"Press play to begin.":"");
+  $("bPlay").setAttribute("aria-label",k>=n&&n?"Start over":"Next step");$("bBack").disabled=k===0;$("bPlay").disabled=$("bAll").disabled=!n;
+  markFilm(true);
   svg.setAttribute("aria-label",`${sch.name} diagram. ${st?"Step "+k+": "+(st.n||"")+". "+(st.s||""):"Starting spots."}`);
 }
-function fillList(id,head,items){$(id).innerHTML="";(items||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;$(id).appendChild(li)});$(head).hidden=$(id).hidden=!(items||[]).length}
+function fillList(id,box,items){$(id).innerHTML="";(items||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;$(id).appendChild(li)});$(box).hidden=!(items||[]).length}
 function loadPlay(s){
   setAuto(false);sch=s;build();drawCourt();
-  showBub=!!s.bub;$("bBub").setAttribute("aria-pressed",showBub);$("bBub").hidden=!!s.full;
-  $("kick").textContent=(team?team.name+" · ":"")+CATS[s.cat]+(s.full?" · full court":"");$("name").textContent=s.name;$("blurb").textContent=s.blurb||"";
-  fillList("keys","keysH",s.keys);fillList("opts","optsH",s.opts);
-  $("steps").innerHTML="";s.steps.forEach((st,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML="<b></b><span></span>";b.firstChild.textContent=i+1;b.lastChild.textContent=st.n||"Step "+(i+1);b.onclick=()=>{setAuto(false);play(i+1)};li.appendChild(b);$("steps").appendChild(li)});
-  $("stepsH").hidden=!s.steps.length;
-  [...$("chips").querySelectorAll(".chip[data-id]")].forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===s.id));
-  $("playTools").hidden=!coach||!!s.empty;$("hintV").hidden=!!s.empty;
-  setFrame(0);
+  showBub=!!s.bub;$("bBub").setAttribute("aria-pressed",showBub);$("bBub").hidden=!!s.full||!!s.empty;$("bArr").hidden=!!s.empty;
+  $("kick").textContent=CATS[s.cat]+(s.full?" · full court":"");$("name").textContent=s.name;$("blurb").textContent=s.blurb||"";$("blurb").hidden=!s.blurb;
+  fillList("keys","dKeys",s.keys);fillList("opts","dOpts",s.opts);$("dKeys").open=wide();
+  [...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===s.id));
+  $("playTools").hidden=!coach||!!s.empty;$("hintV").hidden=!!s.empty||!wide();
+  renderFilm();setFrame(0);
 }
 
-/* ============ TEAMS, TABS, CHIPS ============ */
+/* ============ TEAMS, TABS, PLAY LIST ============ */
 function renderTeams(){const s=$("selTeam");s.innerHTML="";teams.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.name;o.selected=team&&t.id===team.id;s.appendChild(o)});
-  $("teamTools").hidden=!coach;$("bCoach").hidden=!online;$("bCoach").setAttribute("aria-pressed",!!coach);$("bCoach").textContent=coach?"Coach mode: on":"Coach";$("offNote").hidden=online}
+  $("bCoach").hidden=!online;$("bCoach").setAttribute("aria-pressed",!!coach);$("bCoach").textContent=coach?"Coach: on":"Coach";$("offNote").hidden=online}
 function setTeam(id,keepCat){
   team=teams.find(t=>t.id===id)||teams[0]||{id:"",name:"No teams",plays:[]};
   try{localStorage.setItem("ct-team",team.id)}catch(e){}
   renderTeams();
-  if(!keepCat||!team.plays.some(p=>p.cat===cat)){const first=Object.keys(CATS).find(c=>team.plays.some(p=>p.cat===c));cat=keepCat&&coach?cat:(first||"off")}
+  if(!(keepCat&&coach)&&!team.plays.some(p=>p.cat===cat))cat=Object.keys(CATS).find(c=>team.plays.some(p=>p.cat===c))||"off";
   setCat(cat);
 }
 function setCat(c,playId){
   cat=c;const tabs=$("tabs");tabs.innerHTML="";
-  for(const key in CATS){if(!coach&&!team.plays.some(p=>p.cat===key))continue;const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",key===c);b.textContent=CATS[key];b.onclick=()=>setCat(key);tabs.appendChild(b)}
+  for(const key in CATS){if(!coach&&!team.plays.some(p=>p.cat===key))continue;const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",key===c);b.textContent=CATS[key];b.onclick=()=>setCat(key);tabs.appendChild(b)}
   const box=$("chips");box.innerHTML="";const list=team.plays.filter(p=>p.cat===c);
-  list.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=p.id;b.textContent=p.name;b.onclick=()=>loadPlay(p);box.appendChild(b)});
-  if(coach&&team.id){
-    const nb=document.createElement("button");nb.type="button";nb.className="chip add";nb.id="bNew";nb.textContent="+ New play";nb.onclick=newPlay;box.appendChild(nb);
-    const lib=LIBRARY.filter(p=>p.cat===c);
-    if(lib.length){const s=document.createElement("select");s.id="selLib";s.setAttribute("aria-label","Add a play from the library");s.innerHTML="<option value=''>Add from library…</option>";lib.forEach((p,i)=>{const o=document.createElement("option");o.value=p.name;o.textContent=p.name;s.appendChild(o)});
-      s.onchange=async()=>{const src=lib.find(p=>p.name===s.value);if(!src)return;const p=Object.assign(clone(src),{id:newId()});if(await send({type:"savePlay",teamId:team.id,play:p}))setCat(c,p.id)};box.appendChild(s)}}
+  list.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="play";b.dataset.id=p.id;b.innerHTML="<span></span><small></small>";b.firstChild.textContent=p.name;b.lastChild.textContent=p.steps.length+(p.steps.length===1?" step":" steps");b.onclick=()=>loadPlay(p);box.appendChild(b)});
+  $("coachBox").hidden=!coach||!team.id;
+  const lib=LIBRARY.filter(p=>p.cat===c),s=$("selLib");s.hidden=!lib.length;s.innerHTML="<option value=''>Add from library…</option>";lib.forEach(p=>{const o=document.createElement("option");o.value=p.name;o.textContent=p.name;s.appendChild(o)});
   loadPlay(list.find(p=>p.id===playId)||list[0]||EMPTY(c));
 }
-$("selTeam").addEventListener("change",e=>{if(edit)finishEdit();setTeam(e.target.value)});
+$("selLib").onchange=async e=>{const src=LIBRARY.find(p=>p.cat===cat&&p.name===e.target.value);if(!src)return;const p=Object.assign(clone(src),{id:newId()});if(await send({type:"savePlay",teamId:team.id,play:p}))setCat(cat,p.id)};
+$("selTeam").addEventListener("change",e=>setTeam(e.target.value));
 
 /* ============ ONLINE SAVE ============ */
-function setSave(msg,cls){for(const id of["saveE","saveV"]){$(id).textContent=msg;$(id).className="save "+(cls||"")}}
+function setSave(msg,cls){for(const id of["saveE","saveV"]){$(id).textContent=msg;$(id).className="save "+(id==="saveE"?"e ":"")+(cls||"")}}
 async function send(op,code){
   const pass=code||coach;if(!pass)return false;setSave("Saving…");
   try{
@@ -584,7 +657,7 @@ function ask(title,msg,o){o=o||{};return new Promise(res=>{
   $("dlgCancel").onclick=()=>close(null);d.oncancel=e=>{e.preventDefault();close(null)};
   d.showModal();if(o.input)inp.focus();else $("dlgOk").focus()})}
 $("bCoach").onclick=async()=>{
-  if(coach){if(edit)finishEdit();coach=null;try{sessionStorage.removeItem("ct-coach")}catch(e){}setTeam(team.id,true);return}
+  if(coach){coach=null;try{sessionStorage.removeItem("ct-coach")}catch(e){}setTeam(team.id,true);return}
   const code=await ask("Coach mode","Enter the coach passcode to add or change plays.",{input:true,password:true,ok:"Unlock"});if(!code)return;
   if(await send({type:"ping"},code)){coach=code;try{sessionStorage.setItem("ct-coach",code)}catch(e){}setSave("");setTeam(team.id,true)}
   else await ask("Could not unlock",send.err||"Try again.");
@@ -592,39 +665,75 @@ $("bCoach").onclick=async()=>{
 $("bTeamNew").onclick=async()=>{const name=await ask("New team","Team name",{input:true,ok:"Create"});if(!name)return;const id=newId();if(await send({type:"saveTeam",team:{id,name}}))setTeam(id)};
 $("bTeamRen").onclick=async()=>{if(!team.id)return;const name=await ask("Rename team","",{input:true,value:team.name,ok:"Save"});if(!name)return;if(await send({type:"saveTeam",team:{id:team.id,name}}))setTeam(team.id,true)};
 $("bTeamDel").onclick=async()=>{if(!team.id)return;if(!await ask("Delete team?",`This removes ${team.name} and all ${team.plays.length} of its plays for everyone. It cannot be undone.`,{ok:"Delete"}))return;if(await send({type:"deleteTeam",id:team.id}))setTeam("")};
-async function newPlay(){const name=await ask("New play","Play name",{input:true,ok:"Create"});if(!name)return;
+$("bNew").onclick=async()=>{const name=await ask("New play","Play name",{input:true,ok:"Create"});if(!name)return;
   const p={id:newId(),cat,name,blurb:"",keys:[],pos:FIVE(),ball:"O1",steps:[]};
-  if(await send({type:"savePlay",teamId:team.id,play:p})){const mine=team.plays.find(x=>x.id===p.id);setCat(cat,p.id);startEdit(mine||p)}}
+  if(await send({type:"savePlay",teamId:team.id,play:p})){const mine=team.plays.find(x=>x.id===p.id);setCat(cat,p.id);startEdit(mine||p)}};
 $("bDup").onclick=async()=>{const p=Object.assign(clone(sch),{id:newId(),name:(sch.name+" copy").slice(0,60)});if(await send({type:"savePlay",teamId:team.id,play:p}))setCat(cat,p.id)};
 $("bDel").onclick=async()=>{if(!await ask("Delete play?",`This removes “${sch.name}” from ${team.name} for everyone.`,{ok:"Delete"}))return;if(await send({type:"deletePlay",teamId:team.id,id:sch.id}))setCat(cat)};
 $("bEdit").onclick=()=>startEdit(sch);
 
 /* ============ PLAY DESIGNER ============ */
 const r1=v=>Math.round(v*10)/10;
-function dirty(){setSave("Saving…");clearTimeout(saveT);saveT=setTimeout(flush,900)}
+/* every change goes through dirty(): it records an undo point, then saves a moment later */
+function dirty(kind){
+  const now=JSON.stringify(sch);
+  if(now!==stable){const t=Date.now();if(!(kind==="text"&&hist.length&&t-lastPush<1200&&hist.kind==="text")){hist.push(stable);if(hist.length>60)hist.shift()}hist.kind=kind||"";lastPush=t;redo=[];stable=now}
+  setSave("Saving…");clearTimeout(saveT);saveT=setTimeout(flush,900);undoButtons()}
+function commit(){dirty();showEdit()}
 function flush(){clearTimeout(saveT);saveT=0;return send({type:"savePlay",teamId:team.id,play:sch})}
-function startEdit(p){setAuto(false);sch=p;edit={step:0,sel:null};$("view").hidden=true;$("editor").hidden=false;$("ctlView").hidden=true;
-  $("inName").value=p.name;$("selCat").value=p.cat;$("inBlurb").value=p.blurb||"";$("taKeys").value=(p.keys||[]).join("\n");setSave("");showEdit()}
-function finishEdit(){if(!edit)return;if(saveT)flush();edit=null;$("view").hidden=false;$("editor").hidden=true;$("ctlView").hidden=false;el.handle.style.display="none";setCat(sch.cat,sch.id)}
+function undoButtons(){$("bUndo").disabled=!hist.length;$("bRedo").disabled=!redo.length}
+function restore(json){const o=JSON.parse(json);for(const key in sch)delete sch[key];Object.assign(sch,o);stable=json;edit.sel=null;fillEditor();showEdit();setSave("Saving…");clearTimeout(saveT);saveT=setTimeout(flush,900);undoButtons()}
+$("bUndo").onclick=()=>{if(!hist.length||anim)return;redo.push(stable);restore(hist.pop())};
+$("bRedo").onclick=()=>{if(!redo.length||anim)return;hist.push(stable);restore(redo.pop())};
+function fillEditor(){$("inName").value=sch.name;$("selCat").value=sch.cat;$("inBlurb").value=sch.blurb||"";$("taKeys").value=(sch.keys||[]).join("\n")}
+function startEdit(p){setAuto(false);sch=p;edit={step:0,sel:null};hist=[];redo=[];stable=JSON.stringify(sch);app.dataset.mode="edit";try{window.scrollTo(0,0)}catch(e){}fillEditor();setSave("");undoButtons();showEdit()}
+function finishEdit(){if(!edit)return;if(saveT)flush();edit=null;app.dataset.mode="view";el.handle.style.display="none";$("bubble").hidden=true;setCat(sch.cat,sch.id)}
 function curStep(){return edit.step?sch.steps[edit.step-1]:null}
 function showEdit(){
   build();if(edit.step>sch.steps.length)edit.step=sch.steps.length;if(edit.sel&&!sch.pos[edit.sel])edit.sel=null;
   drawCourt();anim=null;const i=edit.step,f=frames[Math.max(0,i-1)],st=curStep();
-  cur.pos=clone(f.pos);cur.tg=i?frames[i].tg:(sch.tg||{});ballId=f.ball;ballXY=cur.pos[ballId]||null;k=i;
-  drawArrows(i);render();placeHandle();
-  const strip=$("strip");strip.innerHTML="";
-  const add=(label,idx)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",idx===i);b.onclick=()=>{edit.step=idx;showEdit()};strip.appendChild(b)};
-  add("Start",0);sch.steps.forEach((s,n)=>add(String(n+1),n+1));
-  const ab=document.createElement("button");ab.type="button";ab.id="bAddStep";ab.textContent="+ Step";ab.onclick=()=>{sch.steps.push({n:"Step "+(sch.steps.length+1),s:""});edit.step=sch.steps.length;dirty();showEdit()};strip.appendChild(ab);
-  $("boxStart").hidden=!!i;$("boxStep").hidden=!i;
-  if(st){$("stepHead").textContent="Step "+i;$("inStepName").value=st.n||"";$("inStepSay").value=st.s||""}
-  $("bCourt").setAttribute("aria-pressed",!!sch.full);
-  const s=edit.sel,mv=st&&s&&st.m&&st.m[s];
-  $("selHead").textContent=s?"Selected: "+(s[0]==="O"?"offense "+s.slice(1):"defender "+s):"No player selected";
+  cur.pos=clone(f.pos);cur.tg=i?frames[i].tg:(sch.tg||{});ballId=f.ball;ballXY=ballSpot(f);k=i;
+  drawArrows(i);render();placeHandle();renderFilm();markFilm(true);
+  $("eSub").textContent=team.name+" · "+CATS[sch.cat]+(sch.full?" · full court":" · half court");
+  $("stepHead").textContent=i?`Step ${i} of ${sch.steps.length}`:"Starting spots";
+  $("tipStart").hidden=!!i;$("stepFields").style.display=i?"flex":"none";
+  if(st){$("inStepName").value=st.n||"";$("inStepSay").value=st.s||""}
+  $("bPlay").disabled=!sch.steps.length;$("bPlay").setAttribute("aria-label","Play the whole play");$("bCourt").setAttribute("aria-pressed",!!sch.full);$("bAddO").disabled=$("bAddX").disabled=$("bCourt").disabled=!!i;$("bPrev").disabled=$("bDelStep").disabled=!i;
+  const s=edit.sel;
+  $("selHead").textContent=s?(s[0]==="O"?"Player "+s.slice(1):"Defender "+s):"No player selected";
+  $("selInfo").textContent=s?describe(s,st):"Tap a player on the court.";
   $("inTag").disabled=!s;$("inTag").value=s?((i?(st.tg||{})[s]:(sch.tg||{})[s])||""):"";
-  for(const b of["bCut","bDrib","bScr","bStraight","bClear"])$(b).disabled=!mv;
-  $("bCut").setAttribute("aria-pressed",!!mv&&st.d!==s&&!(st.sc||[]).includes(s));$("bDrib").setAttribute("aria-pressed",!!mv&&st.d===s);$("bScr").setAttribute("aria-pressed",!!mv&&(st.sc||[]).includes(s));
-  $("bPass").disabled=!s||!st||s===ballId;$("bNoPass").disabled=!st||!st.p;$("bGive").disabled=!s||s===sch.ball;$("bRemove").disabled=!s;
+  bubble();
+}
+function moveKind(st,s){return st.d===s?"d":(st.sc||[]).includes(s)?"s":st.ho===s?"h":"c"}
+function describe(s,st){if(!st)return s===sch.ball?"Starts with the ball.":"Drag him to his starting spot.";const out=[];
+  if(st.m&&st.m[s]){out.push({c:"Cut",d:"Dribble",s:"Screen",h:"Handoff"}[moveKind(st,s)]+(st.m[s].length>2?", curved path":", straight path"));const dl=(st.dl||{})[s];if(dl)out.push(dl<.4?"starts a beat late":"starts two beats late")}
+  if(st.p===s)out.push("receives the pass");if(st.shot===s)out.push("shoots");return out.length?out.join(" · "):"No move on this step. Drag him to draw one."}
+function setMoveKind(st,s,t){if(st.d===s)delete st.d;if(st.ho===s)delete st.ho;if(st.sc){st.sc=st.sc.filter(x=>x!==s);if(!st.sc.length)delete st.sc}
+  if(t==="d")st.d=s;if(t==="h")st.ho=s;if(t==="s")(st.sc=st.sc||[]).push(s)}
+function bubble(){
+  const b=$("bubble"),s=edit&&edit.sel;if(!s){b.hidden=true;return}
+  const i=edit.step,st=curStep(),mv=st&&st.m&&st.m[s];b.innerHTML="";
+  const head=document.createElement("div");head.className="bh";head.textContent=(s[0]==="O"?"Player "+s.slice(1):"Defender "+s)+(mv?" · what is this move?":"");b.appendChild(head);
+  const row=document.createElement("div");row.className="br";b.appendChild(row);
+  const add=(label,act,on,fn,cls)=>{const x=document.createElement("button");x.type="button";x.className="bb"+(cls?" "+cls:"");x.dataset.act=act;x.textContent=label;if(on!==null)x.setAttribute("aria-pressed",!!on);x.onclick=fn;row.appendChild(x)};
+  if(!i){
+    if(s!==sch.ball)add("Give him the ball","give",null,()=>{sch.ball=s;commit()});
+    add("Remove player","remove",null,()=>{removePlayer(s);edit.sel=null;commit()},"warn");
+  }else{
+    if(mv){const t=moveKind(st,s);
+      add("Cut","cut",t==="c",()=>{setMoveKind(st,s,"c");commit()});add("Dribble","dribble",t==="d",()=>{setMoveKind(st,s,"d");commit()});
+      add("Screen","screen",t==="s",()=>{setMoveKind(st,s,"s");commit()});add("Handoff","handoff",t==="h",()=>{setMoveKind(st,s,"h");commit()});
+      const dl=(st.dl||{})[s]||0;
+      add(dl?(dl<.4?"Starts a beat late":"Starts two beats late"):"Starts on time","delay",null,()=>{st.dl=st.dl||{};const n=dl?(dl<.4?.55:0):.3;if(n)st.dl[s]=n;else delete st.dl[s];if(!Object.keys(st.dl).length)delete st.dl;commit()});
+      if(mv.length>2)add("Straighten","straight",null,()=>{st.m[s]=mv.slice(0,2);commit()});
+    }
+    if(s!==frames[i-1].ball)add("Pass to him","pass",st.p===s,()=>{if(st.p===s)delete st.p;else st.p=s;if(st.shot&&st.shot!==s)delete st.shot;commit()});
+    if(frames[i].h2===s||st.shot===s)add("Then shoot","shot",st.shot===s,()=>{if(st.shot===s)delete st.shot;else st.shot=s;commit()});
+    if(mv)add("Clear move","clear",null,()=>{delete st.m[s];setMoveKind(st,s,"c");if(st.dl)delete st.dl[s];commit()},"warn");
+  }
+  if(!row.children.length){const n=document.createElement("div");n.className="hint";n.textContent="Drag him to draw his move.";b.appendChild(n)}
+  b.hidden=false;
 }
 function placeHandle(){const st=edit&&curStep(),s=edit&&edit.sel;
   if(st&&s&&st.m&&st.m[s]&&frames[edit.step-1].pos[s]){const m=along(pathPts(frames[edit.step-1].pos[s],st.m[s],st.m[s]),.5),q=T(m[0],m[1]);el.handle.setAttribute("cx",q[0]);el.handle.setAttribute("cy",q[1]);el.handle.style.display=""}
@@ -638,32 +747,26 @@ function commitMove(id,from,pts){
   if(!edit.step){sch.pos[id]=end}
   else{const st=curStep();st.m=st.m||{};const simp=rdp([from].concat(pts),.45).slice(1,-1).map(p=>p.map(r1));
     if(dist(from,end)<1.5){delete st.m[id]}else st.m[id]=simp.length?[end[0],end[1],{pts:simp}]:end}
-  edit.sel=id;dirty();showEdit()}
+  edit.sel=id;commit()}
 function removePlayer(id){delete sch.pos[id];if(sch.tg)delete sch.tg[id];
-  for(const st of sch.steps){if(st.m)delete st.m[id];if(st.tg)delete st.tg[id];if(st.p===id)delete st.p;if(st.d===id)delete st.d;if(st.sc)st.sc=st.sc.filter(x=>x!==id)}
+  for(const st of sch.steps){if(st.m)delete st.m[id];if(st.tg)delete st.tg[id];if(st.dl)delete st.dl[id];if(st.p===id)delete st.p;if(st.shot===id)delete st.shot;setMoveKind(st,id,"c")}
   if(sch.ball===id)sch.ball=Object.keys(sch.pos).find(x=>x[0]==="O")||Object.keys(sch.pos)[0]||null}
-function addPlayer(kind){for(let n=1;n<=5;n++){const id=kind+n;if(!sch.pos[id]){sch.pos[id]=[kind==="O"?19+n*2:19+n*2,kind==="O"?36:40];if(!sch.ball)sch.ball=id;edit.sel=id;dirty();showEdit();return}}}
+function addPlayer(kind){for(let n=1;n<=5;n++){const id=kind+n;if(!sch.pos[id]){sch.pos[id]=[17+n*3,kind==="O"?36:41];if(!sch.ball)sch.ball=id;edit.sel=id;commit();return}}}
 const bind=(id,ev,fn)=>$(id).addEventListener(ev,fn);
-bind("inName","input",e=>{sch.name=e.target.value.trim()||"Untitled play";dirty()});
-bind("selCat","change",e=>{sch.cat=e.target.value;dirty();showEdit()});
-bind("inBlurb","input",e=>{sch.blurb=e.target.value;dirty()});
-bind("taKeys","input",e=>{sch.keys=e.target.value.split("\n").map(s=>s.trim()).filter(Boolean);dirty()});
-bind("inStepName","input",e=>{const st=curStep();if(st){st.n=e.target.value;dirty()}});
-bind("inStepSay","input",e=>{const st=curStep();if(st){st.s=e.target.value;dirty()}});
-bind("inTag","input",e=>{const s=edit.sel;if(!s)return;const st=curStep(),o=st?(st.tg=st.tg||{}):(sch.tg=sch.tg||{}),v=e.target.value.trim().toUpperCase();if(v)o[s]=v;else delete o[s];build();cur.tg=edit.step?frames[edit.step].tg:(sch.tg||{});render();dirty()});
+bind("inName","input",e=>{sch.name=e.target.value.trim()||"Untitled play";dirty("text")});
+bind("selCat","change",e=>{sch.cat=e.target.value;commit()});
+bind("inBlurb","input",e=>{sch.blurb=e.target.value;dirty("text")});
+bind("taKeys","input",e=>{sch.keys=e.target.value.split("\n").map(s=>s.trim()).filter(Boolean);dirty("text")});
+bind("inStepName","input",e=>{const st=curStep();if(st){st.n=e.target.value;dirty("text");const c=$("film").children[edit.step];if(c&&c.lastChild)c.lastChild.textContent=st.n}});
+bind("inStepSay","input",e=>{const st=curStep();if(st){st.s=e.target.value;dirty("text")}});
+bind("inTag","input",e=>{const s=edit.sel;if(!s)return;const st=curStep(),o=st?(st.tg=st.tg||{}):(sch.tg=sch.tg||{}),v=e.target.value.trim().toUpperCase();if(v)o[s]=v;else delete o[s];build();cur.tg=edit.step?frames[edit.step].tg:(sch.tg||{});render();dirty("text")});
 bind("bAddO","click",()=>addPlayer("O"));bind("bAddX","click",()=>addPlayer("X"));
-bind("bCourt","click",()=>{sch.full=sch.full?0:1;if(!sch.full)delete sch.full;dirty();showEdit()});
-bind("bGive","click",()=>{sch.ball=edit.sel;dirty();showEdit()});
-bind("bRemove","click",()=>{removePlayer(edit.sel);edit.sel=null;dirty();showEdit()});
-function moveType(t){const st=curStep(),s=edit.sel;if(!st||!s)return;if(st.d===s)delete st.d;st.sc=(st.sc||[]).filter(x=>x!==s);if(t==="d")st.d=s;if(t==="s")st.sc.push(s);if(!st.sc.length)delete st.sc;dirty();showEdit()}
-bind("bCut","click",()=>moveType("c"));bind("bDrib","click",()=>moveType("d"));bind("bScr","click",()=>moveType("s"));
-bind("bStraight","click",()=>{const st=curStep(),s=edit.sel;if(st&&st.m&&st.m[s]){st.m[s]=st.m[s].slice(0,2);dirty();showEdit()}});
-bind("bClear","click",()=>{const st=curStep(),s=edit.sel;if(!st||!st.m)return;delete st.m[s];if(st.d===s)delete st.d;if(st.sc)st.sc=st.sc.filter(x=>x!==s);dirty();showEdit()});
-bind("bPass","click",()=>{const st=curStep();if(st){st.p=edit.sel;dirty();showEdit()}});
-bind("bNoPass","click",()=>{const st=curStep();if(st){delete st.p;dirty();showEdit()}});
-bind("bDelStep","click",()=>{if(!edit.step)return;sch.steps.splice(edit.step-1,1);edit.step=Math.max(0,edit.step-1);dirty();showEdit()});
-bind("bPrev","click",()=>{if(!edit.step||anim)return;const i=edit.step;el.handle.style.display="none";el.gh.innerHTML="";play(i,()=>setTimeout(()=>{if(edit)showEdit()},700))});
-bind("bDone","click",finishEdit);
+bind("bCourt","click",()=>{if(sch.full)delete sch.full;else sch.full=1;commit()});
+bind("bDelStep","click",()=>{if(!edit.step)return;sch.steps.splice(edit.step-1,1);edit.step=Math.max(0,edit.step-1);edit.sel=null;commit()});
+function previewEnd(){setTimeout(()=>{if(edit)showEdit()},700)}
+bind("bPrev","click",()=>{if(!edit.step||anim)return;el.handle.style.display="none";el.gh.innerHTML="";$("bubble").hidden=true;play(edit.step,previewEnd)});
+function playWhole(){if(anim||!sch.steps.length)return;el.handle.style.display="none";$("bubble").hidden=true;let i=1;const go=()=>{el.gh.innerHTML="";play(i,()=>{el.gh.innerHTML="";if(i<sch.steps.length){i++;setTimeout(()=>edit&&go(),450)}else previewEnd()})};go()}
+bind("bDone","click",finishEdit);bind("bBackE","click",finishEdit);
 
 /* ============ POINTER: drag players ============ */
 let drag=null;
@@ -673,21 +776,22 @@ function dragStart(e){if(anim)return;setAuto(false);const id=e.currentTarget.dat
 function handleStart(e){if(!edit||anim)return;drag={handle:edit.sel};try{svg.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();e.stopPropagation()}
 svg.addEventListener("pointermove",e=>{if(!drag)return;const p=svgPt(e);if(!p)return;
   if(drag.handle){const st=curStep(),id=drag.handle,a=frames[edit.step-1].pos[id],b=st.m[id];st.m[id]=[b[0],b[1],[r1(2*p[0]-(a[0]+b[0])/2),r1(2*p[1]-(a[1]+b[1])/2)]];drawArrows(edit.step);const q=T(p[0],p[1]);el.handle.setAttribute("cx",q[0]);el.handle.setAttribute("cy",q[1]);drag.moved=true;return}
-  if(!drag.moved&&dist(p,drag.down)<.9)return;drag.moved=true;
+  if(!drag.moved&&dist(p,drag.down)<.9)return;
+  if(!drag.moved&&edit)$("bubble").hidden=true;drag.moved=true;
   if(!drag.pts.length||dist(p,drag.pts[drag.pts.length-1])>.6)drag.pts.push(p);
   cur.pos[drag.id]=p;if(ballId===drag.id)ballXY=p;
   if(edit&&edit.step)el.trail.setAttribute("d",poly([drag.from].concat(drag.pts)));
   render()});
 function dragEnd(){const d=drag;drag=null;if(!d)return;el.trail&&el.trail.setAttribute("d","");
-  if(d.handle){if(d.moved){dirty();showEdit()}return}
+  if(d.handle){if(d.moved)commit();return}
   if(!edit)return;
   if(!d.moved){edit.sel=edit.sel===d.id?null:d.id;showEdit();return}
   if(!d.pts.length)d.pts.push(cur.pos[d.id]);commitMove(d.id,d.from,d.pts)}
 svg.addEventListener("pointerup",dragEnd);svg.addEventListener("pointercancel",dragEnd);
 
-/* ============ VIEWER CONTROLS ============ */
+/* ============ CONTROLS ============ */
 function next(){if(anim||!sch.steps.length)return;if(k>=sch.steps.length)setFrame(0);else play(k+1)}
-$("bPlay").onclick=()=>{setAuto(false);next()};
+$("bPlay").onclick=()=>{if(edit){playWhole();return}setAuto(false);next()};
 $("bBack").onclick=()=>{setAuto(false);setFrame(Math.max(0,k-1))};
 $("bReset").onclick=()=>{setAuto(false);setFrame(0)};
 $("bAll").onclick=()=>{if(auto){setAuto(false);return}if(!sch.steps.length)return;setAuto(true);if(!anim){if(k>=sch.steps.length)setFrame(0);play(k+1)}};
@@ -696,7 +800,9 @@ $("bBub").onclick=e=>{showBub=!showBub;e.currentTarget.setAttribute("aria-presse
 $("bFull").onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else{const p=d.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}};
 if(!document.documentElement.requestFullscreen)$("bFull").hidden=true;
 document.addEventListener("keydown",e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||edit||$("dlg").open)return;const tag=e.target.tagName;if(tag==="SELECT"||tag==="INPUT"||tag==="TEXTAREA")return;
+  if(e.altKey||$("dlg").open)return;const tag=e.target.tagName,typing=tag==="SELECT"||tag==="INPUT"||tag==="TEXTAREA";
+  if(edit){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();$(e.shiftKey?"bRedo":"bUndo").click()}return}
+  if(e.ctrlKey||e.metaKey||typing)return;
   if(e.key===" "||e.key==="ArrowRight"){if(tag==="BUTTON"&&e.key===" ")return;e.preventDefault();setAuto(false);next()}
   else if(e.key==="ArrowLeft"){e.preventDefault();$("bBack").click()}
   else if(e.key.toLowerCase()==="a")$("bAll").click();
