@@ -61,7 +61,11 @@ textarea{resize:vertical;min-height:88px;width:100%}
 .play small{display:none;font-size:12px;font-weight:400;color:var(--muted)}
 .play[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .play.add{border-style:dashed;color:var(--accent-soft)}
-#coachBox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#coachBox{display:flex;flex-direction:column;gap:8px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px}
+.addrow>*{flex:1 1 140px;min-width:0}
+.btnlike{font-weight:600;cursor:pointer}
+.col{display:flex;flex-direction:column;gap:8px}
 .raile{display:flex;gap:6px;overflow-x:auto}
 .tool{flex:1 0 64px;min-height:58px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--soft);font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px}
 .tool:disabled{opacity:.35;cursor:default}
@@ -120,7 +124,7 @@ dialog .row{justify-content:flex-end}
 /* phone: one column, team and coach on the first line, categories on the second, controls at the bottom */
 @media (max-width:899px){
   .brand,#bFull,.top .grow{display:none!important}
-  #selTeam{flex:1 1 0;min-width:0}
+  #selTeam{flex:1 1 120px;min-width:0}
   .seg{order:5;width:100%}
   .seg button{flex:1}
   .film{order:-1}
@@ -142,7 +146,9 @@ dialog .row{justify-content:flex-end}
   .play small{display:block}
   .play[aria-pressed="true"]{background:var(--bg);color:var(--ink);border-color:var(--ink)}
   .play[aria-pressed="true"] small{color:var(--muted)}
-  #coachBox{flex-direction:column;align-items:stretch;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line2)}
+  #coachBox{margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+  .addrow{flex-direction:column}
+  .addrow>*{flex:none;width:100%}
   .raile{flex-direction:column;overflow:visible}
   .tool{flex:none;min-height:62px}
   .stage{display:flex;align-items:center;justify-content:center;min-height:0;padding:14px}
@@ -188,6 +194,7 @@ dialog .row{justify-content:flex-end}
 <header class="top">
   <div class="brand v">Hoops <span>Chalk Talk</span></div>
   <select id="selTeam" class="v" aria-label="Team"></select>
+  <button type="button" class="btn v" id="bTeam" hidden>Manage teams</button>
   <div class="seg v" id="tabs" role="tablist" aria-label="Category"></div>
   <span class="grow v"></span>
   <button type="button" class="btn v" id="bFull">Full screen</button>
@@ -206,10 +213,11 @@ dialog .row{justify-content:flex-end}
     <h3 class="cap">Playbook</h3>
     <div class="plays" id="chips" aria-label="Plays"></div>
     <div id="coachBox" hidden>
-      <button type="button" class="play add" id="bNew">+ New play</button>
-      <select id="selLib" aria-label="Add a play from the library"></select>
-      <h3 class="cap">Team</h3>
-      <div class="row"><button type="button" class="btn" id="bTeamNew">New</button><button type="button" class="btn" id="bTeamRen">Rename</button><button type="button" class="btn warn" id="bTeamDel">Delete</button></div>
+      <h3 class="cap">Add a play</h3>
+      <div class="addrow">
+        <button type="button" class="btn" id="bNew">+ New play</button>
+        <select id="selLib" class="btnlike" aria-label="Add a play from the library"></select>
+      </div>
     </div>
   </div>
   <div class="raile e" id="tools">
@@ -237,6 +245,7 @@ dialog .row{justify-content:flex-end}
       <button type="button" class="btn" id="bArr" aria-pressed="true">Arrows</button>
       <button type="button" class="btn" id="bBub" aria-pressed="false">Spacing bubbles</button>
     </div>
+    <h3 class="cap" id="playToolsH" hidden>This play</h3>
     <div class="row" id="playTools" hidden>
       <button type="button" class="btn go" id="bEdit">Edit play</button>
       <button type="button" class="btn" id="bDup">Duplicate</button>
@@ -279,6 +288,17 @@ dialog .row{justify-content:flex-end}
   </div>
 </footer>
 </div>
+
+<dialog id="teamDlg" aria-labelledby="teamDlgTitle">
+  <h3 id="teamDlgTitle">Manage teams</h3>
+  <p id="teamDlgName"></p>
+  <div class="col">
+    <button type="button" class="btn" id="bTeamRen">Rename this team</button>
+    <button type="button" class="btn warn" id="bTeamDel">Delete this team</button>
+    <button type="button" class="btn" id="bTeamNew">+ Create a new team</button>
+    <button type="button" class="btn go" id="teamClose">Close</button>
+  </div>
+</dialog>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form id="dlgForm">
@@ -616,13 +636,13 @@ function loadPlay(s){
   $("kick").textContent=CATS[s.cat]+(s.full?" · full court":"");$("name").textContent=s.name;$("blurb").textContent=s.blurb||"";$("blurb").hidden=!s.blurb;
   fillList("keys","dKeys",s.keys);fillList("opts","dOpts",s.opts);$("dKeys").open=wide();
   [...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===s.id));
-  $("playTools").hidden=!coach||!!s.empty;$("hintV").hidden=!!s.empty||!wide();
+  $("playTools").hidden=$("playToolsH").hidden=!coach||!!s.empty;$("hintV").hidden=!!s.empty||!wide();
   renderFilm();setFrame(0);
 }
 
 /* ============ TEAMS, TABS, PLAY LIST ============ */
 function renderTeams(){const s=$("selTeam");s.innerHTML="";teams.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.name;o.selected=team&&t.id===team.id;s.appendChild(o)});
-  $("bCoach").hidden=!online;$("bCoach").setAttribute("aria-pressed",!!coach);$("bCoach").textContent=coach?"Coach: on":"Coach";$("offNote").hidden=online}
+  $("bTeam").hidden=!coach;$("bCoach").hidden=!online;$("bCoach").setAttribute("aria-pressed",!!coach);$("bCoach").textContent=coach?"Coach: on":"Coach";$("offNote").hidden=online}
 function setTeam(id,keepCat){
   team=teams.find(t=>t.id===id)||teams[0]||{id:"",name:"No teams",plays:[]};
   try{localStorage.setItem("ct-team",team.id)}catch(e){}
@@ -670,6 +690,9 @@ $("bCoach").onclick=async()=>{
   if(await send({type:"ping"},code)){coach=code;try{sessionStorage.setItem("ct-coach",code)}catch(e){}setSave("");setTeam(team.id,true)}
   else await ask("Could not unlock",send.err||"Try again.");
 };
+$("bTeam").onclick=()=>{$("teamDlgName").textContent=team.id?"Current team: "+team.name:"No teams yet.";$("bTeamRen").disabled=$("bTeamDel").disabled=!team.id;$("teamDlg").showModal()};
+$("teamClose").onclick=()=>$("teamDlg").close();
+$("teamDlg").addEventListener("click",e=>{if(e.target.closest("button"))$("teamDlg").close()},true);
 $("bTeamNew").onclick=async()=>{const name=await ask("New team","Team name",{input:true,ok:"Create"});if(!name)return;const id=newId();if(await send({type:"saveTeam",team:{id,name}}))setTeam(id)};
 $("bTeamRen").onclick=async()=>{if(!team.id)return;const name=await ask("Rename team","",{input:true,value:team.name,ok:"Save"});if(!name)return;if(await send({type:"saveTeam",team:{id:team.id,name}}))setTeam(team.id,true)};
 $("bTeamDel").onclick=async()=>{if(!team.id)return;if(!await ask("Delete team?",`This removes ${team.name} and all ${team.plays.length} of its plays for everyone. It cannot be undone.`,{ok:"Delete"}))return;if(await send({type:"deleteTeam",id:team.id}))setTeam("")};
@@ -808,7 +831,7 @@ $("bBub").onclick=e=>{showBub=!showBub;e.currentTarget.setAttribute("aria-presse
 $("bFull").onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else{const p=d.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}};
 if(!document.documentElement.requestFullscreen)$("bFull").hidden=true;
 document.addEventListener("keydown",e=>{
-  if(e.altKey||$("dlg").open)return;const tag=e.target.tagName,typing=tag==="SELECT"||tag==="INPUT"||tag==="TEXTAREA";
+  if(e.altKey||$("dlg").open||$("teamDlg").open)return;const tag=e.target.tagName,typing=tag==="SELECT"||tag==="INPUT"||tag==="TEXTAREA";
   if(edit){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();$(e.shiftKey?"bRedo":"bUndo").click()}return}
   if(e.ctrlKey||e.metaKey||typing)return;
   if(e.key===" "||e.key==="ArrowRight"){if(tag==="BUTTON"&&e.key===" ")return;e.preventDefault();setAuto(false);next()}
