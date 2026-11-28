@@ -174,7 +174,7 @@ const SCHEMES=[
  {n:"Corner passes out",p:"O4",s:"1 passes back out to the wing. Rule: the corner always cuts."},
  {n:"Corner cuts",m:{O1:[21,7,[11,4.5]]},s:"1 cuts along the baseline to the rim with a hand up."},
  {n:"Come back",m:{O1:[5,5.5,[12,10]]},s:"Nobody is below the corner to fill it, so 1 comes back out to his own corner. All four rules, and every spot is still filled."}]},
-{cat:"off",name:"5-Out Pass & Screen Away",blurb:"Pass one way and screen the other way to free a teammate.",
+{cat:"off",hide:1,name:"5-Out Pass & Screen Away",blurb:"Pass one way and screen the other way to free a teammate.",
  keys:["Pass one way, screen the opposite way.","Screener: sprint there, jump stop, wide feet, arms in. Then stand still.","Cutter: wait for the screen, then run shoulder to shoulder past it.","After the cut, the screener opens up to the ball. He is often the open one."],
  pos:FIVE(),ball:"O1",steps:[
  {n:"Pass",p:"O2",s:"1 passes to 2 on the wing."},
@@ -182,13 +182,13 @@ const SCHEMES=[
  {n:"Use the screen",m:{O3:[25,29,[17,29]]},s:"3 waits for the screen, then cuts off it toward the ball. If his defender trails, he keeps going to the rim."},
  {n:"Screener opens up",m:{O1:[8,21]},s:"1 turns to the ball and fills the wing spot that 3 just left."},
  {n:"Hit the cutter",p:"O3",s:"2 passes to 3. Shot, drive, or start again: pass and screen away."}]},
-{cat:"off",name:"Give and Go",blurb:"The oldest play in basketball, and it still works: pass, then beat your defender to the rim.",
+{cat:"off",hide:1,name:"Give and Go",blurb:"The oldest play in basketball, and it still works: pass, then beat your defender to the rim.",
  keys:["Go the moment you pass, while your defender relaxes.","Cut in front of your defender, between him and the ball.","Passer: bounce pass that leads the cutter to the rim."],
  pos:Object.assign(FIVE(),{X1:[25,26.3],X2:[39,18.5]}),ball:"O1",steps:[
  {n:"Give",p:"O2",m:{X1:[26.5,26]},s:"1 passes to 2. Watch X1: he turns his head to follow the ball."},
  {n:"Go",m:{O1:[27,11,[31,23]],X1:[25.5,15]},s:"1 cuts hard in front of X1, straight to the rim."},
  {n:"Give it back",p:"O1",m:{O1:[26,7.5]},s:"2 hits 1 in stride. Layup."}]},
-{cat:"off",name:"Pick and Roll",blurb:"A screen for the player with the ball. It forces two defenders to make a decision.",
+{cat:"off",hide:1,name:"Pick and Roll",blurb:"A screen for the player with the ball. It forces two defenders to make a decision.",
  keys:["Screener: sprint to the screen and stand still.","Ball handler: wait for it, then go shoulder to shoulder off the screen.","Roller: open up to the ball and dive to the rim with a hand up.","If two defenders go to the ball, somebody is open. Find him."],
  opts:["How the defense plays it (step out, drop back or switch) is the other coach's choice. Teach the ball handler to read which one he sees.", "With young players, start with the screener rolling every time. Add the pop later."],
  pos:{O1:[25,32],O2:[42,21],O3:[8,21],O4:[45,5.5],O5:[19,20],X1:[25,28.3],X5:[20,17]},ball:"O1",steps:[
@@ -196,13 +196,13 @@ const SCHEMES=[
  {n:"Use it",m:{O1:[33,23],X1:[30.5,25.5],X5:[30,19.5]},d:"O1",s:"1 dribbles tight off the screen. X1 is stuck behind it, so X5 has to step out to stop the ball."},
  {n:"Roll",m:{O5:[27,11,[31,23]],X5:[31,19]},s:"5 opens up to the ball and rolls to the rim with a hand up."},
  {n:"Hit the roller",p:"O5",m:{X1:[35,26.5]},s:"1 passes to 5 for the layup. If X5 drops back with the roller, 1 shoots or keeps driving. If help comes from the corner, he kicks it to 4."}]},
-{cat:"off",name:"Drive & Kick",blurb:"What the other four players do when a teammate drives.",
+{cat:"off",hide:1,name:"Drive & Kick",blurb:"What the other four players do when a teammate drives.",
  keys:["Driver: attack to score. Pass when a second defender comes.","Teammates: do not run to the ball. Move to a window where the driver can see you.","Someone always fills behind the drive for safety.","Shooters: feet set, hands ready before the pass arrives."],
  pos:Object.assign(FIVE(),{X4:[42.5,8]}),ball:"O1",steps:[
  {n:"Drive",m:{O1:[31,15],X4:[35,9.5]},d:"O1",s:"1 beats his man and drives the right side of the lane. X4 leaves the corner to help."},
  {n:"Move to a window",m:{O2:[43.5,15.5],O3:[25,30],O5:[8,19]},s:"2 slides down so the driver can see him. 3 fills behind the drive. 5 lifts out of the corner. 4 stays put, spaced and ready."},
  {n:"Kick",p:"O4",s:"The help came from the corner, so 1 kicks it to 4. Open shot."}]},
-{cat:"off",name:"Beat the 2-3 Zone",blurb:"A 1-3-1 set puts a player in every gap of a 2-3. Swing the ball, get it to the high post, and finish behind the zone.",
+{cat:"off",hide:1,name:"Beat the 2-3 Zone",blurb:"A 1-3-1 set puts a player in every gap of a 2-3. Swing the ball, get it to the high post, and finish behind the zone.",
  keys:["Stand in the gaps between defenders, never right in front of one.","Move the ball faster than the zone can slide. Reverse it.","Get the ball to the high post. It makes the whole zone shrink.","The baseline runner works behind the zone, where nobody is looking.","Pass fakes move zones. Fake one way, pass the other.","Crash the boards. Zone defenders have nobody to box out."],
  opts:["Shown with a 1-3-1 set. A 5-out also works if your players flash into the high post instead of standing there.","If the zone collapses on the high post, kick it out to a wing for an open shot instead of forcing it inside."],
  pos:{O1:[25,31],O2:[41,22],O3:[9,22],O5:[26,17.5],O4:[14,5],X1:[21,25],X2:[29,25],X3:[11,10],X5:[25,9],X4:[39,10]},ball:"O1",steps:[
@@ -213,7 +213,7 @@ const SCHEMES=[
  {n:"Runner follows the ball",m:{O4:[13.5,4.5,[25,2.5]]},s:"4 runs the baseline again to stay on the ball side, behind the back line."},
  {n:"High post",p:"O5",m:{X5:[24,13.5],X1:[15,19]},s:"3 passes to 5 at the free-throw line, the soft spot of a 2-3. He turns and faces the rim, so the center has to come up to him."},
  {n:"High-low",p:"O4",m:{O4:[21,6.5],X4:[28.5,8.5]},s:"The center left the rim. 4 steps in behind him and 5 drops it down for a layup."}]},
-{cat:"off",name:"Beat the 1-2-2 Zone",blurb:"A 1-2-2 has one defender up top and a hole in the middle. Use two guards, get the ball to the high post, and the corners open up.",
+{cat:"off",hide:1,name:"Beat the 1-2-2 Zone",blurb:"A 1-2-2 has one defender up top and a hole in the middle. Use two guards, get the ball to the high post, and the corners open up.",
  keys:["Two guards against a one-man front. One guard against a two-man front.","The high post is the soft spot. Get it there early.","When the ball goes inside, the corners open up. Shooters, be ready.","Every time a defender leaves a spot, someone cuts into it.","Be patient: three or four quick passes before the shot."],
  opts:["The same ideas work against a 1-3-1: two guards up top, and attack the corners.","If the low defender stays home on the dive, the corner shooter simply takes the open shot."],
  pos:{O1:[18,30],O2:[32,30],O5:[25,18],O3:[5,6],O4:[45,6],X1:[23,27],X2:[33,19],X3:[17,19],X4:[31,8.5],X5:[19,8.5]},ball:"O1",steps:[
@@ -229,7 +229,14 @@ const SCHEMES=[
  {n:"Cut",m:{O2:[21,8,[14.5,13]],O3:[44,6,[37,14]]},s:"2 cuts off his screen to the rim. 3 cuts to the ball-side corner."},
  {n:"Screeners open up",m:{O5:[29.5,9.5],O4:[25,27]},s:"5 rolls back to the rim. 4 pops out high as the safety."},
  {n:"Inbound",p:"O3",m:{O1:[36,13]},s:"1 hits the first open player (here 3 in the corner) and steps in bounds."}]},
-{cat:"off",name:"Press Break",full:1,blurb:"How to stay calm and pass through a full-court press. Shown against a 2-2-1.",
+{cat:"off",name:"Baseline Inbounds: Stack",blurb:"Four players line up along the lane. One cutter runs through the stack to the rim, then everyone else breaks to a spot.",
+ keys:["Nobody moves until the inbounder slaps the ball.","The stack stands tall and still while the cutter comes through. You are the screen.","Cutter: run tight off your teammates' shoulders with a target hand up.","Then break: one to the corner, one to the ball, one back as the safety.","Inbounder has five seconds: look to the rim first, then the corner, then the safety."],
+ opts:["Shown with the back player as the cutter. Option: send the second player in line instead, so the defense cannot guess.","Shown breaking after the cut. Option: everyone breaks at once on the slap, with the cutter going first."],
+ pos:{O1:[34,-1.8],O5:[31,7],O4:[31,11],O2:[31,15],O3:[31,19]},ball:"O1",steps:[
+ {n:"Cut through the stack",m:{O3:[25.5,7.5,[25.5,16]]},s:"On the slap, 3 runs off the back of the stack and cuts tight around it to the rim. The other three stand still and act as a wall."},
+ {n:"Break",m:{O5:[44,6],O4:[33,8],O2:[25,27]},s:"Now the stack breaks. 5 goes to the corner, 4 steps to the ball, and 2 pops back high as the safety."},
+ {n:"Inbound",p:"O3",m:{O1:[37,12]},s:"First look is 3 at the rim for a layup. If he is covered: corner, then 4, then the safety. 1 steps in bounds after the pass."}]},
+{cat:"off",hide:1,name:"Press Break",full:1,blurb:"How to stay calm and pass through a full-court press. Shown against a 2-2-1.",
  keys:["Catch, turn and look up the floor before you dribble.","Look middle first, then the far side, then back.","Passing beats a press. Dribbling up the sideline finds the trap.","Always keep someone behind the ball to pass back to."],
  opts:["Shown with the inbounder as the safety. Option: keep a second guard back and send the inbounder up the floor."],
  pos:Object.assign(PRESS_O(),{O5:[38,36],X1:[18,72],X2:[33,73],X3:[14,52],X4:[36,52],X5:[25,24]}),ball:"O4",steps:[
@@ -240,7 +247,7 @@ const SCHEMES=[
  {n:"Pass ahead",p:"O2",m:{X5:[19,24]},s:"3 passes ahead to 2. The last defender has to come out to him."},
  {n:"Finish",p:"O5",s:"2 hits 5 at the rim. Three passes, no dribbles, layup."}]},
 /* ---------------- HALF-COURT DEFENSE ---------------- */
-{cat:"def",name:"Man-to-Man with Help",link:1,blurb:"You guard a player, not a spot. Watch the dotted lines: each X stays tied to his own man wherever he goes, and his job changes with how far he is from the ball.",
+{cat:"def",hide:1,name:"Man-to-Man with Help",link:1,blurb:"You guard a player, not a spot. Watch the dotted lines: each X stays tied to his own man wherever he goes, and his job changes with how far he is from the ball.",
  keys:["Your man moves, you move. X1 guards 1 all over the floor. In a zone he would stay in his area.","On the ball: stay between your man and the basket.","One pass away: a step off your man toward the ball, hand in the passing lane.","Two passes away: get to the paint. Point at your man and at the ball.","When your man cuts, stay between him and the ball the whole way.","Move while the pass is in the air, not after it is caught."],
  opts:["One pass away is shown in the gap, a step off toward the ball, to help on drives. Option: full deny, to take away the pass. Pick one and teach it all season.", "Baseline drive is shown with the low man stopping the ball. Some coaches have him trap it with the on-ball defender."],
  pos:Object.assign(FIVE(),{X1:[25,26.3],X2:[36.5,20],X3:[13.5,20],X4:[32,9.5],X5:[18,9.5]}),ball:"O1",tg:{X1:"BALL",X2:"GAP",X3:"GAP",X4:"HELP",X5:"HELP"},steps:[
@@ -271,7 +278,7 @@ const SCHEMES=[
  "Same slides on the other side.",
  "Corner again: low player on the ball, the other low player on the block."])},
 /* ---------------- PRESSES ---------------- */
-{cat:"press",name:"2-2-1 Press",full:1,blurb:"A three-quarter-court press. Let the ball come in, steer it up the sideline, and trap near half court.",
+{cat:"press",hide:1,name:"2-2-1 Press",full:1,blurb:"A three-quarter-court press. Let the ball come in, steer it up the sideline, and trap near half court.",
  keys:["Let the first pass come in. This press traps the dribbler, not the inbounder.","Front players steer the ball to the sideline. Never let it go middle.","Trap with feet together and hands up. No reaching.","Everyone else reads the passer's eyes and jumps the next pass.","If the ball gets past the trap, sprint back to the paint."],
  opts:["Where to trap: shown just before half court. Option: trap just after half court, so the half-court line is one more defender.", "After the trap is broken, some coaches drop into a zone and some match up man-to-man. Decide before the game."],
  pos:Object.assign(PRESS_O(),{X1:[18,72],X2:[33,73],X3:[14,52],X4:[36,52],X5:[25,24]}),ball:"O4",steps:[
@@ -279,7 +286,7 @@ const SCHEMES=[
  {n:"Steer",d:"O1",m:{O1:[43,65],X2:[40,67],X4:[42,56],X1:[27,69],X3:[21,53],X5:[31,26]},tg:{X2:"STEER",X4:"WAIT"},s:"1 dribbles up the sideline, right where you want him. X4 waits near half court."},
  {n:"Trap",d:"O1",m:{O1:[44.5,59.5],X2:[42,62],X4:[43.5,56],X1:[30,65],X3:[26,50],X5:[36,30],O4:[24,86],O3:[27,57]},tg:{X2:"TRAP",X4:"TRAP",X1:"BACK PASS",X3:"MIDDLE",X5:"SAFETY"},s:"X4 jumps up and X2 closes. Trap! The sideline is your third defender. X1 takes the pass back, X3 takes the middle, X5 protects the rim."},
  {n:"Reset",p:"O4",m:{X1:[23,80],X2:[36,70],X4:[36,52],X3:[14,54],X5:[25,24]},s:"He throws it back. That is fine: it used up time. Sprint back into the 2-2-1 and do it again on the other side."}]},
-{cat:"press",name:"1-2-1-1 Diamond Press",full:1,blurb:"A full-court trapping press. High energy and high risk: it goes after the very first catch.",
+{cat:"press",hide:1,name:"1-2-1-1 Diamond Press",full:1,blurb:"A full-court trapping press. High energy and high risk: it goes after the very first catch.",
  keys:["X1 pressures the inbounder with high hands and forces a pass to the corner.","Trap the first catch right away.","The far wing takes away the middle. The middle player takes the sideline pass.","The back player never gets beat deep.","If they break it, everyone sprints back."],
  opts:["Shown with X1 pressuring the inbounder. Option: X1 backs off and plays the middle of the floor like a center fielder."],
  pos:Object.assign(PRESS_O(),{O1:[38,85],O2:[13,82],X1:[30,92],X2:[37,80],X3:[14.5,78],X4:[25,66],X5:[25,34]}),ball:"O4",steps:[
@@ -287,7 +294,8 @@ const SCHEMES=[
  {n:"Ball goes back",p:"O4",m:{O4:[18,88],X3:[15.5,84.5],X1:[21,86.5],X2:[27,78],X4:[13,66],X5:[22,36]},tg:{X3:"TRAP",X1:"TRAP",X2:"MIDDLE",X4:"SIDELINE",X5:"SAFETY"},s:"The pass goes back to the inbounder. X3 meets him and X1 sprints over to trap again. X2 becomes the middle and X4 swings to the new sideline."},
  {n:"They beat it",p:"O3",m:{O3:[25,58],X5:[25,14],X4:[22,40],X2:[28,46],X1:[22,63],X3:[18,56]},s:"If the ball gets to the middle, the press is over. Everyone sprints to the paint, then finds a man. No fouling from behind."}]}
 ];
-const CATS={off:"Offense",def:"Half-court defense",press:"Presses"};
+/* Schemes marked hide:1 are kept in the file but not shown. Remove hide:1 to bring one back. */
+const CATS={off:"Offense",def:"Defense",press:"Presses"};
 
 /* ============ ENGINE ============ */
 const $=id=>document.getElementById(id),svg=$("court"),NS="http://www.w3.org/2000/svg";
@@ -389,9 +397,9 @@ function load(s){
   setFrame(0);
 }
 function setCat(c){cat=c;[...$("tabs").children].forEach(t=>t.setAttribute("aria-selected",t.dataset.c===c));
-  $("chips").innerHTML="";SCHEMES.filter(s=>s.cat===c).forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s.name;b.onclick=()=>load(s);$("chips").appendChild(b)});
-  load(SCHEMES.find(s=>s.cat===c))}
-for(const c in CATS){const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.dataset.c=c;b.textContent=CATS[c];b.onclick=()=>setCat(c);$("tabs").appendChild(b)}
+  $("chips").innerHTML="";SCHEMES.filter(s=>s.cat===c&&!s.hide).forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s.name;b.onclick=()=>load(s);$("chips").appendChild(b)});
+  const first=SCHEMES.find(s=>s.cat===c&&!s.hide);if(first)load(first)}
+for(const c in CATS){if(!SCHEMES.some(s=>s.cat===c&&!s.hide))continue;const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.dataset.c=c;b.textContent=CATS[c];b.onclick=()=>setCat(c);$("tabs").appendChild(b)}
 function next(){if(anim)return;if(k>=sch.steps.length)setFrame(0);else play(k+1)}
 $("bPlay").onclick=()=>{setAuto(false);next()};
 $("bBack").onclick=()=>{setAuto(false);setFrame(Math.max(0,anim?k-1:k-1))};
