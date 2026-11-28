@@ -1,0 +1,3 @@
+# Static files live in public/. The save service is the function in netlify/functions/.
+[build]
+  publish = "public"
