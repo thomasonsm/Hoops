@@ -558,25 +558,31 @@ function trim(pts,a,b){
   pts=cut(pts.slice(),a);pts=cut(pts.reverse(),b).reverse();return pts}
 function tick2(pts,at){const n=pts.length,i=Math.min(n-2,Math.max(0,Math.round((n-1)*at))),q=pts[i],r=pts[i+1],dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1;return poly([[q[0]-dy/l*1.1,q[1]+dx/l*1.1],[q[0]+dy/l*1.1,q[1]-dx/l*1.1]])}
 function drawArrows(i){
-  el.arr.innerHTML="";el.gh.innerHTML="";if(i<1||!sch.steps[i-1])return;const st=sch.steps[i-1],A=frames[i-1],B=frames[i];
+  el.arr.innerHTML="";el.gh.innerHTML="";const recs=[];if(i<1||!sch.steps[i-1])return recs;const st=sch.steps[i-1],A=frames[i-1],B=frames[i];
   for(const id in st.m||{}){const a=A.pos[id],b=B.pos[id];if(!a||!b)continue;if(dist(a,b)<(edit?1.5:4.2))continue;
     let pts=pathPts(a,st.m[id],b);
     const scr=(st.sc||[]).includes(id);pts=trim(pts,2,scr?0.4:1.2);if(pts.length<2)continue;
     if(st.d===id){const z=[pts[0]],n=pts.length;let len=0;for(let j=1;j<n;j++)len+=dist(pts[j],pts[j-1]);
       const segs=Math.max(2,Math.round(len/1.5));for(let s=1;s<segs;s++){const q=pts[Math.round(s/segs*(n-1)*.82)],r=pts[Math.min(n-1,Math.round(s/segs*(n-1)*.82)+1)],dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1,o=(s%2?1:-1)*.8;z.push([q[0]-dy/l*o,q[1]+dx/l*o])}
       z.push(pts[Math.round((n-1)*.86)],pts[n-1]);pts=z}
-    const p=mk("path",{d:poly(pts),class:"a-cut"},el.arr);
-    if(scr){const e=pts[pts.length-1],q=pts[pts.length-2],dx=e[0]-q[0],dy=e[1]-q[1],l=Math.hypot(dx,dy)||1;mk("path",{d:poly([[e[0]-dy/l*1.6,e[1]+dx/l*1.6],[e[0]+dy/l*1.6,e[1]-dx/l*1.6]]),class:"a-cut"},el.arr)}
+    const p=mk("path",{d:poly(pts),class:"a-cut"},el.arr),rec={el:p,pts,id,extra:[]};recs.push(rec);
+    if(scr){const e=pts[pts.length-1],q=pts[pts.length-2],dx=e[0]-q[0],dy=e[1]-q[1],l=Math.hypot(dx,dy)||1;rec.extra.push(mk("path",{d:poly([[e[0]-dy/l*1.6,e[1]+dx/l*1.6],[e[0]+dy/l*1.6,e[1]-dx/l*1.6]]),class:"a-cut"},el.arr))}
     else p.setAttribute("marker-end","url(#mC)");
-    if(st.ho===id&&st.d!==id){mk("path",{d:tick2(pts,.72),class:"a-cut"},el.arr);mk("path",{d:tick2(pts,.84),class:"a-cut"},el.arr)}
+    if(st.ho===id&&st.d!==id)rec.extra.push(mk("path",{d:tick2(pts,.72),class:"a-cut"},el.arr),mk("path",{d:tick2(pts,.84),class:"a-cut"},el.arr));
     if(edit){const s=T(b[0],b[1]);mk("circle",{class:"ghost",cx:s[0],cy:s[1],r:sch.full?2.2:1.75},el.gh)}}
   const from=ballSpot(A);
-  if(st.p&&from&&B.pos[st.p]){const pts=trim([from,B.pos[st.p]],A.ball==="@hoop"?1:2.2,2.6);if(pts.length>1)mk("path",{d:poly(pts),class:"a-pass","marker-end":"url(#mP)"},el.arr)}
-  if(st.shot&&B.pos[st.shot]&&B.hoop){const pts=trim([B.pos[st.shot],B.hoop],2.2,1.6);if(pts.length>1)mk("path",{d:poly(pts),class:"a-shot"},el.arr);const h=T(B.hoop[0],B.hoop[1]);mk("circle",{class:"a-shot",cx:h[0],cy:h[1],r:1.6,style:"stroke-dasharray:none"},el.arr)}
+  if(st.p&&from&&B.pos[st.p]){const pts=trim([from,B.pos[st.p]],A.ball==="@hoop"?1:2.2,2.6);if(pts.length>1)recs.push({el:mk("path",{d:poly(pts),class:"a-pass","marker-end":"url(#mP)"},el.arr),pts,kind:"p",extra:[]})}
+  if(st.shot&&B.pos[st.shot]&&B.hoop){const pts=trim([B.pos[st.shot],B.hoop],2.2,1.6);const h=T(B.hoop[0],B.hoop[1]),ring=mk("circle",{class:"a-shot",cx:h[0],cy:h[1],r:1.6,style:"stroke-dasharray:none"},el.arr);if(pts.length>1)recs.push({el:mk("path",{d:poly(pts),class:"a-shot"},el.arr),pts,kind:"s",extra:[ring]})}
+  return recs;
 }
+/* the first part of a line, so arrows can grow as the action happens */
+function partial(pts,f){if(f>=1)return pts;let L=0;const ls=[];for(let i=1;i<pts.length;i++){ls.push(dist(pts[i],pts[i-1]));L+=ls[i-1]}
+  let d=f*L;const o=[pts[0]];for(let i=0;i<ls.length;i++){if(d<=ls[i]){o.push(lerp2(pts[i],pts[i+1],ls[i]?d/ls[i]:1));break}o.push(pts[i+1]);d-=ls[i]}return o}
+function reveal(t){if(!anim||!anim.recs)return;for(const r of anim.recs){const f=clamp01((t-r.win[0])/(r.win[1]-r.win[0])*1.7),on=f>.02;
+  r.el.style.display=on?"":"none";if(on)r.el.setAttribute("d",poly(partial(r.pts,f)));for(const x of r.extra)x.style.display=f>=1?"":"none"}}
 function setFrame(i,keepArrows){anim=null;k=i;cur.pos=clone(frames[i].pos);cur.tg=frames[i].tg;ballId=frames[i].ball;ballXY=ballSpot(frames[i]);if(!keepArrows)drawArrows(i);render();panel()}
 function play(i,done){
-  if(i>sch.steps.length)return;setFrame(i-1,true);drawArrows(i);cur.tg=frames[i].tg;
+  if(i>sch.steps.length)return;setFrame(i-1,true);const recs=drawArrows(i);cur.tg=frames[i].tg;
   const st=sch.steps[i-1],A=frames[i-1],B=frames[i],paths={};
   for(const id in st.m||{})if(A.pos[id])paths[id]=pathPts(A.pos[id],st.m[id],B.pos[id]);
   /* Put the step's actions in basketball order instead of all at once:
@@ -587,7 +593,8 @@ function play(i,done){
   let pw=null;if(st.p&&B.pos[st.p]){pw=early?[0,.6]:[Math.max(0,win[st.p][1]-.6),win[st.p][1]];end=Math.max(end,pw[1])}
   let hw=null;if(B.h2!==B.h1&&B.pos[B.h2]){const t1=win[st.ho]?win[st.ho][1]:end;hw=[Math.max(0,t1-.2),t1]}
   let sw=null;if(st.shot&&B.pos[st.shot]&&B.hoop){sw=[end+.2,end+.95];end=sw[1]}
-  anim={i,t:0,dur:Math.max(end,.5),paths,win,pw,hw,sw,done};k=i;panel();
+  anim={i,t:0,dur:Math.max(end,.5),paths,win,pw,hw,sw,done};
+  anim.recs=recs.map(r=>(r.win=r.kind==="p"?pw:r.kind==="s"?sw:win[r.id],r)).filter(r=>r.win);reveal(0);k=i;panel();
 }
 function tick(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
@@ -598,8 +605,8 @@ function tick(ts){
     if(anim.pw&&cur.pos[st.p]&&b)b=lerp2(b,cur.pos[st.p],ease(seg(anim.pw)));
     if(anim.hw&&t>anim.hw[0]){const src=at(B.h1)||b;if(src)b=lerp2(src,cur.pos[B.h2],seg(anim.hw))}
     if(anim.sw&&t>anim.sw[0])b=lerp2(cur.pos[st.shot],B.hoop,ease(seg(anim.sw)));
-    ballXY=b;
-    if(p>=1){const i=anim.i,done=anim.done;anim=null;cur.pos=clone(B.pos);ballId=B.ball;ballXY=ballSpot(B);panel();
+    ballXY=b;reveal(t);
+    if(p>=1){const i=anim.i,done=anim.done;reveal(1e9);anim=null;cur.pos=clone(B.pos);ballId=B.ball;ballXY=ballSpot(B);panel();
       if(done)done();
       else if(auto){if(i<sch.steps.length)autoT=setTimeout(()=>auto&&play(i+1),900/+$("sSpeed").value);else setAuto(false)}}
     render()}
